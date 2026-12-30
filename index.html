@@ -20,7 +20,7 @@
     .hidden { display: none !important; }
 
     .logo-row { display: flex; align-items: center; gap: 10px; }
-    .logo-box { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border); background: var(--wine-soft); display: grid; place-items: center; overflow: hidden; flex-shrink: 0; color: var(--wine); font-weight: 600; font-size: 15px; }
+    .logo-box { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border); background: var(--wine-soft); display: grid; place-items: center; overflow: hidden; flex-shrink: 0; color: var(--wine); font-weight: 600; font-size: 14px; letter-spacing: 0.02em; }
     .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
     .auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -33,10 +33,10 @@
     .step-pill.active { border-color: var(--wine); background: var(--wine-soft); color: var(--wine); font-weight: 600; }
 
     .topbar { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--border); }
-    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .topbar-inner { max-width: 1160px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .brand-title { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
     .brand-sub { font-size: 12px; color: var(--muted); }
-    .container { max-width: 1120px; margin: 0 auto; padding: 18px 16px 96px; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 18px 16px 96px; }
 
     .hero-countdown { background: var(--wine); color: #FFFFFF; border-radius: var(--radius-lg); padding: 24px 22px; margin-bottom: 14px; }
     .hero-countdown .label { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.9; }
@@ -53,17 +53,22 @@
     .bar-fill.warn { background: var(--danger); }
 
     .desktop-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .nav-btn { min-height: 44px; padding: 0 18px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--card); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .nav-btn { min-height: 44px; padding: 0 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--card); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
     .nav-btn.active { background: var(--wine-soft); border-color: var(--wine); color: var(--wine); font-weight: 600; }
 
-    .bottom-nav { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--card); border-top: 1px solid var(--border); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); grid-template-columns: repeat(5, 1fr); gap: 4px; }
-    .bottom-nav button { min-height: 48px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 500; cursor: pointer; padding: 4px 2px; }
+    .bottom-nav { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--card); border-top: 1px solid var(--border); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); grid-template-columns: repeat(6, 1fr); gap: 3px; }
+    .bottom-nav button { min-height: 48px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted); font-family: inherit; font-size: 10px; font-weight: 500; cursor: pointer; padding: 4px 2px; }
     .bottom-nav button.active { background: var(--wine-soft); color: var(--wine); font-weight: 600; }
 
     .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; }
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
     .card-head h2 { margin: 0; font-size: 18px; font-weight: 600; }
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .summary-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .summary-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; }
+    .summary-box .k { font-size: 11px; color: var(--muted); }
+    .summary-box .v { font-size: 15px; font-weight: 600; margin-top: 2px; }
 
     .form-panel { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
@@ -114,7 +119,7 @@
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     @media (max-width: 768px) {
-      .progress-grid { grid-template-columns: 1fr; }
+      .progress-grid, .summary-strip { grid-template-columns: 1fr; }
       .desktop-nav { display: none; }
       .bottom-nav { display: grid; }
       .table-wrap { overflow: visible; }
@@ -238,6 +243,7 @@
       <nav class="desktop-nav">
         <button type="button" class="nav-btn active" data-tab="checklist" onclick="switchTab('checklist')">Checklist</button>
         <button type="button" class="nav-btn" data-tab="budget" onclick="switchTab('budget')">Budget</button>
+        <button type="button" class="nav-btn" data-tab="seserahan" onclick="switchTab('seserahan')">Seserahan</button>
         <button type="button" class="nav-btn" data-tab="guests" onclick="switchTab('guests')">Tamu</button>
         <button type="button" class="nav-btn" data-tab="vendors" onclick="switchTab('vendors')">Vendor</button>
         <button type="button" class="nav-btn" data-tab="profile" onclick="switchTab('profile')">Profil</button>
@@ -302,6 +308,41 @@
               </tr>
             </thead>
             <tbody id="budgetBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SESERAHAN -->
+      <section id="tab-seserahan" class="card hidden">
+        <div class="card-head">
+          <h2>List Seserahan</h2>
+          <div class="toolbar">
+            <input id="seserahanSearch" name="seserahanSearch" placeholder="Cari item / kategori..." oninput="renderAll()" style="max-width:210px;" />
+            <button type="button" class="btn sm" onclick="toggleFormPanel('sesFormPanel')">+ Tambah</button>
+          </div>
+        </div>
+        <div class="summary-strip">
+          <div class="summary-box"><div class="k">Total Budget Seserahan</div><div id="sesTotalEst" class="v">Rp 0</div></div>
+          <div class="summary-box"><div class="k">Total Realisasi</div><div id="sesTotalAct" class="v">Rp 0</div></div>
+          <div class="summary-box"><div class="k">Sisa Pembayaran</div><div id="sesTotalRem" class="v">Rp 0</div></div>
+        </div>
+        <div id="sesFormPanel" class="form-panel hidden">
+          <div class="form-grid">
+            <div><label>Kategori</label><input id="sesCategory" name="sesCategory" placeholder="Busana, Ibadah, Skincare" /></div>
+            <div><label>Item Seserahan</label><input id="sesItem" name="sesItem" placeholder="Contoh: Mukena &amp; Sajadah" /></div>
+            <div><label>Budget (Rp)</label><input id="sesEst" name="sesEst" type="number" placeholder="0" /></div>
+            <div><label>Realisasi (Rp)</label><input id="sesAct" name="sesAct" type="number" placeholder="0" /></div>
+            <div><label>Link Shopee / Vendor</label><input id="sesLink" name="sesLink" type="url" placeholder="https://shopee.co.id/..." /></div>
+            <div><label>Catatan</label><input id="sesNotes" name="sesNotes" placeholder="Ukuran / warna / box" /></div>
+          </div>
+          <button type="button" class="btn sm" onclick="addSeserahan()">Simpan Seserahan</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Kategori</th><th>Item</th><th>Budget</th><th>Realisasi</th><th>Sisa</th><th>Status</th><th>Link</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="seserahanBody"></tbody>
           </table>
         </div>
       </section>
@@ -387,6 +428,7 @@
     <nav class="bottom-nav">
       <button type="button" class="active" data-tab="checklist" onclick="switchTab('checklist')">Checklist</button>
       <button type="button" data-tab="budget" onclick="switchTab('budget')">Budget</button>
+      <button type="button" data-tab="seserahan" onclick="switchTab('seserahan')">Seserahan</button>
       <button type="button" data-tab="guests" onclick="switchTab('guests')">Tamu</button>
       <button type="button" data-tab="vendors" onclick="switchTab('vendors')">Vendor</button>
       <button type="button" data-tab="profile" onclick="switchTab('profile')">Profil</button>
@@ -410,7 +452,9 @@
     const STORAGE_KEY = "kreatikco_user";
     const STAGES_KEY = "kreatikco_stages_";
     const LOGO_KEY = "kreatikco_custom_logo";
+    const SES_KEY = "kreatikco_seserahan_";
     const ALL_STAGES = ["Prewedding", "Lamaran", "Akad", "Resepsi"];
+    const ALL_TABS = ["checklist", "budget", "seserahan", "guests", "vendors", "profile"];
     const AUTO_TEMPLATES = {
       Prewedding: [["Booking fotografer & MUA prewedding", "Diskusi konsep outdoor/indoor", 60], ["Siapkan busana & properti prewedding", "Cek jadwal fitting", 35]],
       Lamaran: [["Pesan seserahan & hantaran", "Sesuaikan jumlah kotak", 30], ["Konfirmasi keluarga & konsumsi lamaran", "Cek daftar tamu inti", 20]],
@@ -421,13 +465,23 @@
 
     let currentUser = null;
     let activeStages = [...ALL_STAGES];
-    let state = { checklist: [], budget: [], guests: [], vendors: [] };
+    let state = { checklist: [], budget: [], seserahan: [], guests: [], vendors: [] };
     let filters = { chk: "Semua", bdg: "Semua" };
     let editCtx = null;
 
     const fmtRp = n => "Rp " + Number(n || 0).toLocaleString("id-ID");
     const cleanWa = p => String(p || "").replace(/\D/g, "");
+    const safeUrl = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u || "").trim() : "";
     const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+    function getCoupleInitials(name) {
+      const cleaned = String(name || "").trim();
+      if (!cleaned) return "K";
+      const parts = cleaned.split(/\s*(?:&|dan|\+|\/|,|-)\s*/i).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      const words = cleaned.split(/\s+/).filter(Boolean);
+      return words.length >= 2 ? (words[0][0] + words[1][0]).toUpperCase() : words[0].slice(0, 2).toUpperCase();
+    }
 
     function computeBudgetStatus(estimated, actual, chosenStatus) {
       const est = Number(estimated || 0);
@@ -439,7 +493,14 @@
     }
 
     function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
-    function renderLogo() { const src = localStorage.getItem(LOGO_KEY) || "logo.png"; ["authLogoBox","headerLogoBox"].forEach(id => { const b = document.getElementById(id); if (b) b.innerHTML = `<img src="${src}" alt="Logo Kreatik.co" onerror="this.parentElement.textContent='K'">`; }); }
+    function renderLogo() {
+      const src = localStorage.getItem(LOGO_KEY) || "logo.png";
+      const initials = getCoupleInitials(currentUser?.coupleName);
+      ["authLogoBox","headerLogoBox"].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.innerHTML = `<img src="${src}" alt="Logo Kreatik.co" onerror="this.replaceWith(document.createTextNode('${initials}'))">`;
+      });
+    }
     function handleLogoUpload(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { localStorage.setItem(LOGO_KEY, r.result); renderLogo(); toast("Logo diperbarui"); }; r.readAsDataURL(f); }
     function resetLogo() { localStorage.removeItem(LOGO_KEY); renderLogo(); toast("Logo dikembalikan ke default"); }
     function togglePassword(id, btn) { const inp = document.getElementById(id); if (!inp) return; const show = inp.type === "password"; inp.type = show ? "text" : "password"; btn.textContent = show ? "🙈" : "👁"; }
@@ -447,6 +508,11 @@
     function setRegStep(step) { document.getElementById("regStep1").classList.toggle("hidden", step !== 1); document.getElementById("regStep2").classList.toggle("hidden", step !== 2); document.getElementById("stepInd1").classList.toggle("active", step === 1); document.getElementById("stepInd2").classList.toggle("active", step === 2); }
     function toggleFormPanel(id) { document.getElementById(id).classList.toggle("hidden"); }
     async function apiPost(payload) { const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); return res.json(); }
+
+    function saveSesLocal() {
+      if (!currentUser) return;
+      localStorage.setItem(SES_KEY + currentUser.userId, JSON.stringify(state.seserahan || []));
+    }
 
     async function doLogin() {
       const btn = document.getElementById("btnLogin"); btn.disabled = true; toast("Memeriksa akun...");
@@ -494,6 +560,7 @@
       document.getElementById("profBudget").value = currentUser.totalBudget || 0;
       const calc = d => { if (!d) return "-"; const diff = Math.ceil((new Date(d) - new Date()) / 86400000); return diff >= 0 ? `${diff} Hari Lagi` : "Selesai"; };
       document.getElementById("cdWedding").textContent = calc(weddingStr);
+      renderLogo();
     }
 
     async function generateAutoChecklist(silent = false) {
@@ -513,11 +580,26 @@
 
     async function refreshData() {
       const btn = document.getElementById("btnSync"); btn.disabled = true;
-      try { const res = await apiPost({ action: "getData", userId: currentUser.userId }); if (!res.ok) return toast(res.error || "Gagal sinkron."); state = { checklist: res.checklist || [], budget: res.budget || [], guests: res.guests || [], vendors: res.vendors || [] }; renderAll(); toast("Data tersinkronisasi"); }
-      finally { btn.disabled = false; }
+      try {
+        const res = await apiPost({ action: "getData", userId: currentUser.userId });
+        if (!res.ok) return toast(res.error || "Gagal sinkron.");
+        const localSes = JSON.parse(localStorage.getItem(SES_KEY + currentUser.userId) || "[]");
+        state = {
+          checklist: res.checklist || [],
+          budget: res.budget || [],
+          seserahan: (res.seserahan && res.seserahan.length) ? res.seserahan : localSes,
+          guests: res.guests || [],
+          vendors: res.vendors || []
+        };
+        renderAll();
+        toast("Data tersinkronisasi");
+      } finally { btn.disabled = false; }
     }
 
-    function switchTab(tab) { document.querySelectorAll(".desktop-nav .nav-btn, .bottom-nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab)); ["checklist","budget","guests","vendors","profile"].forEach(id => document.getElementById("tab-"+id).classList.toggle("hidden", id !== tab)); }
+    function switchTab(tab) {
+      document.querySelectorAll(".desktop-nav .nav-btn, .bottom-nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      ALL_TABS.forEach(id => document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab));
+    }
     function setFilter(key, val, el) { filters[key] = val; el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active")); el.classList.add("active"); renderAll(); }
     function statusBadge(s) { const v = String(s || "").toLowerCase(); if (v.includes("lunas") || v.includes("hadir") || v.includes("deal")) return `<span class="badge b-ok">${esc(s)}</span>`; if (v.includes("dp") || v.includes("menunggu") || v.includes("survei")) return `<span class="badge b-warn">${esc(s)}</span>`; return `<span class="badge b-wine">${esc(s || "-")}</span>`; }
 
@@ -547,22 +629,38 @@
 
       const bdgRows = scopedBdg.filter(b => filters.bdg === "Semua" || b.category === filters.bdg);
       document.getElementById("budgetBody").innerHTML = bdgRows.length ? bdgRows.map(b => {
-        const estRow = Number(b.estimated || 0);
-        const actRow = Number(b.actual || 0);
+        const estRow = Number(b.estimated || 0); const actRow = Number(b.actual || 0);
         const sisaRow = Math.max(0, estRow - actRow);
         const autoStatus = computeBudgetStatus(estRow, actRow, b.status);
         const dateStr = String(b.dueDate || b.date || "").slice(0, 10) || "-";
+        return `<tr><td data-label="Tahap"><span class="badge b-wine">${esc(b.category || "-")}</span></td><td data-label="Item & Vendor"><strong>${esc(b.item || "")}</strong><div class="brand-sub">${esc(b.vendor || "Vendor belum diisi")}</div></td><td data-label="Estimasi">${fmtRp(estRow)}</td><td data-label="Realisasi">${fmtRp(actRow)}</td><td data-label="Sisa"><strong>${fmtRp(sisaRow)}</strong></td><td data-label="Tanggal">${esc(dateStr)}</td><td data-label="Status">${statusBadge(autoStatus)}</td><td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Budget','${esc(b.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Budget','${esc(b.id)}')">Hapus</button></td></tr>`;
+      }).join("") : `<tr><td colspan="8" class="empty">Belum ada pos budget pada tahap ini.</td></tr>`;
+
+      const sesAll = state.seserahan || [];
+      const sesEst = sesAll.reduce((a, s) => a + Number(s.estimated || 0), 0);
+      const sesAct = sesAll.reduce((a, s) => a + Number(s.actual || 0), 0);
+      document.getElementById("sesTotalEst").textContent = fmtRp(sesEst);
+      document.getElementById("sesTotalAct").textContent = fmtRp(sesAct);
+      document.getElementById("sesTotalRem").textContent = fmtRp(Math.max(0, sesEst - sesAct));
+
+      const qS = (document.getElementById("seserahanSearch").value || "").toLowerCase();
+      const sesRows = sesAll.filter(s => !qS || `${s.item} ${s.category} ${s.notes}`.toLowerCase().includes(qS));
+      document.getElementById("seserahanBody").innerHTML = sesRows.length ? sesRows.map(s => {
+        const estRow = Number(s.estimated || 0); const actRow = Number(s.actual || 0);
+        const sisaRow = Math.max(0, estRow - actRow);
+        const autoStatus = computeBudgetStatus(estRow, actRow, s.status);
+        const url = safeUrl(s.link);
         return `<tr>
-          <td data-label="Tahap"><span class="badge b-wine">${esc(b.category || "-")}</span></td>
-          <td data-label="Item & Vendor"><strong>${esc(b.item || "")}</strong><div class="brand-sub">${esc(b.vendor || "Vendor belum diisi")}</div></td>
-          <td data-label="Estimasi">${fmtRp(estRow)}</td>
+          <td data-label="Kategori"><span class="badge b-wine">${esc(s.category || "Umum")}</span></td>
+          <td data-label="Item"><strong>${esc(s.item || "")}</strong><div class="brand-sub">${esc(s.notes || "")}</div></td>
+          <td data-label="Budget">${fmtRp(estRow)}</td>
           <td data-label="Realisasi">${fmtRp(actRow)}</td>
           <td data-label="Sisa"><strong>${fmtRp(sisaRow)}</strong></td>
-          <td data-label="Tanggal">${esc(dateStr)}</td>
           <td data-label="Status">${statusBadge(autoStatus)}</td>
-          <td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Budget','${esc(b.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Budget','${esc(b.id)}')">Hapus</button></td>
+          <td data-label="Link">${url ? `<a class="wa-link" href="${esc(url)}" target="_blank" rel="noopener">Buka Link</a>` : "-"}</td>
+          <td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Seserahan','${esc(s.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Seserahan','${esc(s.id)}')">Hapus</button></td>
         </tr>`;
-      }).join("") : `<tr><td colspan="8" class="empty">Belum ada pos budget pada tahap ini.</td></tr>`;
+      }).join("") : `<tr><td colspan="8" class="empty">Belum ada list seserahan.</td></tr>`;
 
       const qG = (document.getElementById("guestSearch").value || "").toLowerCase();
       const gstRows = state.guests.filter(g => !qG || `${g.name} ${g.group}`.toLowerCase().includes(qG));
@@ -574,7 +672,7 @@
     }
 
     function openEdit(sheet, id) {
-      const keyMap = { Checklist: "checklist", Budget: "budget", Guests: "guests", Vendors: "vendors" };
+      const keyMap = { Checklist: "checklist", Budget: "budget", Seserahan: "seserahan", Guests: "guests", Vendors: "vendors" };
       const row = (state[keyMap[sheet]] || []).find(r => String(r.id) === String(id));
       if (!row) return;
       editCtx = { sheet, row };
@@ -583,6 +681,7 @@
       let html = "";
       if (sheet === "Checklist") html = sel("category","Tahap",ALL_STAGES,row.category)+inp("title","Judul Tugas","text",row.title)+inp("dueDate","Jatuh Tempo","date",String(row.dueDate||"").slice(0,10))+inp("notes","Catatan","text",row.notes);
       else if (sheet === "Budget") html = sel("category","Tahap",ALL_STAGES,row.category)+inp("item","Item","text",row.item)+inp("vendor","Nama Vendor","text",row.vendor)+inp("estimated","Estimasi (Rp)","number",Number(row.estimated||0))+inp("actual","Realisasi / DP (Rp)","number",Number(row.actual||0))+inp("dueDate","Tanggal Bayar / Jatuh Tempo","date",String(row.dueDate||row.date||"").slice(0,10))+sel("status","Status Awal",["Belum Lunas","DP","Lunas"],computeBudgetStatus(row.estimated,row.actual,row.status));
+      else if (sheet === "Seserahan") html = inp("category","Kategori","text",row.category)+inp("item","Item Seserahan","text",row.item)+inp("estimated","Budget (Rp)","number",Number(row.estimated||0))+inp("actual","Realisasi (Rp)","number",Number(row.actual||0))+inp("link","Link Shopee / Vendor","url",row.link)+inp("notes","Catatan","text",row.notes);
       else if (sheet === "Guests") html = inp("name","Nama Tamu","text",row.name)+sel("group","Grup",["Keluarga","Teman","VIP"],row.group)+inp("pax","Pax","number",Number(row.pax||1))+sel("rsvp","RSVP",["Menunggu","Hadir","Tidak Hadir"],row.rsvp)+inp("phone","No. WA","text",row.phone);
       else if (sheet === "Vendors") html = inp("category","Kategori","text",row.category)+inp("name","Nama Vendor","text",row.name)+inp("contact","Kontak WA","text",row.contact)+inp("price","Harga (Rp)","number",Number(row.price||0))+sel("status","Status",["Survei","Deal","Lunas"],row.status)+inp("notes","Catatan","text",row.notes);
       document.getElementById("editTitle").textContent = `Edit ${sheet}`;
@@ -600,40 +699,63 @@
         const k = el.id.replace("ed_", "");
         updated[k] = el.type === "number" ? Number(el.value || 0) : el.value.trim();
       });
-      if (editCtx.sheet === "Budget") updated.status = computeBudgetStatus(updated.estimated, updated.actual, updated.status);
-      try { const res = await apiPost({ action: "saveItem", sheet: editCtx.sheet, userId: currentUser.userId, item: updated }); if (!res.ok) return toast(res.error || "Gagal simpan edit."); closeEditModal(); await refreshData(); toast("Perubahan tersimpan"); }
-      finally { btn.disabled = false; }
+      if (editCtx.sheet === "Budget" || editCtx.sheet === "Seserahan") {
+        updated.status = computeBudgetStatus(updated.estimated, updated.actual, updated.status);
+      }
+      if (editCtx.sheet === "Seserahan") {
+        updated.link = safeUrl(updated.link);
+        state.seserahan = (state.seserahan || []).map(s => String(s.id) === String(updated.id) ? updated : s);
+        saveSesLocal();
+      }
+      try {
+        const res = await apiPost({ action: "saveItem", sheet: editCtx.sheet, userId: currentUser.userId, item: updated });
+        if (!res.ok && editCtx.sheet !== "Seserahan") return toast(res.error || "Gagal simpan edit.");
+        closeEditModal();
+        if (editCtx.sheet !== "Seserahan" || res.ok) await refreshData();
+        else renderAll();
+        toast("Perubahan tersimpan");
+      } finally { btn.disabled = false; }
     }
 
     async function addChecklist() { const title = document.getElementById("chkTitle").value.trim(); if (!title) return toast("Isi judul tugas dulu."); await apiPost({ action: "saveItem", sheet: "Checklist", userId: currentUser.userId, item: { category: document.getElementById("chkCategory").value, title, dueDate: document.getElementById("chkDue").value, notes: document.getElementById("chkNotes").value.trim(), completed: false } }); document.getElementById("chkTitle").value = ""; document.getElementById("chkNotes").value = ""; refreshData(); }
     async function toggleCheck(id, completed) { const row = state.checklist.find(c => String(c.id) === String(id)); if (!row) return; await apiPost({ action: "saveItem", sheet: "Checklist", userId: currentUser.userId, item: { ...row, completed } }); refreshData(); }
 
     async function addBudget() {
-      const item = document.getElementById("bdgItem").value.trim();
-      if (!item) return toast("Isi nama item budget.");
-      const estimated = Number(document.getElementById("bdgEst").value || 0);
-      const actual = Number(document.getElementById("bdgAct").value || 0);
+      const item = document.getElementById("bdgItem").value.trim(); if (!item) return toast("Isi nama item budget.");
+      const estimated = Number(document.getElementById("bdgEst").value || 0); const actual = Number(document.getElementById("bdgAct").value || 0);
       const status = computeBudgetStatus(estimated, actual, document.getElementById("bdgStatus").value);
-      await apiPost({
-        action: "saveItem", sheet: "Budget", userId: currentUser.userId,
-        item: {
-          category: document.getElementById("bdgCategory").value,
-          item,
-          vendor: document.getElementById("bdgVendor").value.trim(),
-          estimated,
-          actual,
-          dueDate: document.getElementById("bdgDate").value,
-          status
-        }
-      });
-      document.getElementById("bdgItem").value = ""; document.getElementById("bdgVendor").value = "";
-      document.getElementById("bdgEst").value = ""; document.getElementById("bdgAct").value = ""; document.getElementById("bdgDate").value = "";
+      await apiPost({ action: "saveItem", sheet: "Budget", userId: currentUser.userId, item: { category: document.getElementById("bdgCategory").value, item, vendor: document.getElementById("bdgVendor").value.trim(), estimated, actual, dueDate: document.getElementById("bdgDate").value, status } });
+      ["bdgItem","bdgVendor","bdgEst","bdgAct","bdgDate"].forEach(id => { document.getElementById(id).value = ""; });
       refreshData();
+    }
+
+    async function addSeserahan() {
+      const item = document.getElementById("sesItem").value.trim(); if (!item) return toast("Isi nama item seserahan dulu.");
+      const estimated = Number(document.getElementById("sesEst").value || 0); const actual = Number(document.getElementById("sesAct").value || 0);
+      const payloadItem = { id: "s_" + Date.now(), category: document.getElementById("sesCategory").value.trim() || "Umum", item, estimated, actual, status: computeBudgetStatus(estimated, actual, actual > 0 ? "DP" : "Belum Lunas"), link: safeUrl(document.getElementById("sesLink").value), notes: document.getElementById("sesNotes").value.trim() };
+      try {
+        const res = await apiPost({ action: "saveItem", sheet: "Seserahan", userId: currentUser.userId, item: payloadItem });
+        if (res && res.ok) await refreshData();
+        else { state.seserahan.unshift(payloadItem); saveSesLocal(); renderAll(); }
+      } catch (e) { state.seserahan.unshift(payloadItem); saveSesLocal(); renderAll(); }
+      ["sesItem","sesEst","sesAct","sesLink","sesNotes"].forEach(id => { document.getElementById(id).value = ""; });
+      toast("Seserahan tersimpan");
     }
 
     async function addGuest() { const name = document.getElementById("gstName").value.trim(); if (!name) return toast("Isi nama tamu."); await apiPost({ action: "saveItem", sheet: "Guests", userId: currentUser.userId, item: { name, group: document.getElementById("gstGroup").value, pax: Number(document.getElementById("gstPax").value || 1), rsvp: document.getElementById("gstRsvp").value, phone: document.getElementById("gstPhone").value.trim() } }); document.getElementById("gstName").value = ""; document.getElementById("gstPhone").value = ""; refreshData(); }
     async function addVendor() { const name = document.getElementById("vndName").value.trim(); if (!name) return toast("Isi nama vendor."); await apiPost({ action: "saveItem", sheet: "Vendors", userId: currentUser.userId, item: { category: document.getElementById("vndCategory").value.trim(), name, contact: document.getElementById("vndContact").value.trim(), price: Number(document.getElementById("vndPrice").value || 0), status: document.getElementById("vndStatus").value, notes: document.getElementById("vndNotes").value.trim() } }); document.getElementById("vndName").value = ""; document.getElementById("vndNotes").value = ""; refreshData(); }
-    async function deleteItem(sheet, id) { if (!confirm("Hapus data ini?")) return; await apiPost({ action: "deleteItem", sheet, userId: currentUser.userId, id }); refreshData(); }
+
+    async function deleteItem(sheet, id) {
+      if (!confirm("Hapus data ini?")) return;
+      if (sheet === "Seserahan") {
+        state.seserahan = (state.seserahan || []).filter(s => String(s.id) !== String(id));
+        saveSesLocal();
+        try { const res = await apiPost({ action: "deleteItem", sheet, userId: currentUser.userId, id }); if (res && res.ok) { await refreshData(); return; } } catch (e) {}
+        renderAll(); toast("Seserahan dihapus"); return;
+      }
+      await apiPost({ action: "deleteItem", sheet, userId: currentUser.userId, id });
+      refreshData();
+    }
 
     async function saveProfile() {
       activeStages = getCheckedStages("profStages");
