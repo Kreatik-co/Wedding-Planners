@@ -328,7 +328,19 @@
         </div>
         <div id="sesFormPanel" class="form-panel hidden">
           <div class="form-grid">
-            <div><label>Kategori</label><input id="sesCategory" name="sesCategory" placeholder="Busana, Ibadah, Skincare" /></div>
+            <div>
+              <label>Kategori</label>
+              <select id="sesCategory" name="sesCategory">
+                <option>Busana</option>
+                <option>Ibadah</option>
+                <option>Skincare &amp; Makeup</option>
+                <option>Perawatan &amp; Parfum</option>
+                <option>Alas Kaki &amp; Tas</option>
+                <option>Aksesoris &amp; Perhiasan</option>
+                <option>Makanan &amp; Hantaran</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
             <div><label>Item Seserahan</label><input id="sesItem" name="sesItem" placeholder="Contoh: Mukena &amp; Sajadah" /></div>
             <div><label>Budget (Rp)</label><input id="sesEst" name="sesEst" type="number" placeholder="0" /></div>
             <div><label>Realisasi (Rp)</label><input id="sesAct" name="sesAct" type="number" placeholder="0" /></div>
@@ -454,6 +466,16 @@
     const LOGO_KEY = "kreatikco_custom_logo";
     const SES_KEY = "kreatikco_seserahan_";
     const ALL_STAGES = ["Prewedding", "Lamaran", "Akad", "Resepsi"];
+    const SESERAHAN_CATEGORIES = [
+      "Busana",
+      "Ibadah",
+      "Skincare & Makeup",
+      "Perawatan & Parfum",
+      "Alas Kaki & Tas",
+      "Aksesoris & Perhiasan",
+      "Makanan & Hantaran",
+      "Lainnya"
+    ];
     const ALL_TABS = ["checklist", "budget", "seserahan", "guests", "vendors", "profile"];
     const AUTO_TEMPLATES = {
       Prewedding: [["Booking fotografer & MUA prewedding", "Diskusi konsep outdoor/indoor", 60], ["Siapkan busana & properti prewedding", "Cek jadwal fitting", 35]],
@@ -651,7 +673,7 @@
         const autoStatus = computeBudgetStatus(estRow, actRow, s.status);
         const url = safeUrl(s.link);
         return `<tr>
-          <td data-label="Kategori"><span class="badge b-wine">${esc(s.category || "Umum")}</span></td>
+          <td data-label="Kategori"><span class="badge b-wine">${esc(s.category || SESERAHAN_CATEGORIES[0])}</span></td>
           <td data-label="Item"><strong>${esc(s.item || "")}</strong><div class="brand-sub">${esc(s.notes || "")}</div></td>
           <td data-label="Budget">${fmtRp(estRow)}</td>
           <td data-label="Realisasi">${fmtRp(actRow)}</td>
@@ -681,7 +703,7 @@
       let html = "";
       if (sheet === "Checklist") html = sel("category","Tahap",ALL_STAGES,row.category)+inp("title","Judul Tugas","text",row.title)+inp("dueDate","Jatuh Tempo","date",String(row.dueDate||"").slice(0,10))+inp("notes","Catatan","text",row.notes);
       else if (sheet === "Budget") html = sel("category","Tahap",ALL_STAGES,row.category)+inp("item","Item","text",row.item)+inp("vendor","Nama Vendor","text",row.vendor)+inp("estimated","Estimasi (Rp)","number",Number(row.estimated||0))+inp("actual","Realisasi / DP (Rp)","number",Number(row.actual||0))+inp("dueDate","Tanggal Bayar / Jatuh Tempo","date",String(row.dueDate||row.date||"").slice(0,10))+sel("status","Status Awal",["Belum Lunas","DP","Lunas"],computeBudgetStatus(row.estimated,row.actual,row.status));
-      else if (sheet === "Seserahan") html = inp("category","Kategori","text",row.category)+inp("item","Item Seserahan","text",row.item)+inp("estimated","Budget (Rp)","number",Number(row.estimated||0))+inp("actual","Realisasi (Rp)","number",Number(row.actual||0))+inp("link","Link Shopee / Vendor","url",row.link)+inp("notes","Catatan","text",row.notes);
+      else if (sheet === "Seserahan") html = sel("category","Kategori",SESERAHAN_CATEGORIES,row.category || SESERAHAN_CATEGORIES[0])+inp("item","Item Seserahan","text",row.item)+inp("estimated","Budget (Rp)","number",Number(row.estimated||0))+inp("actual","Realisasi (Rp)","number",Number(row.actual||0))+inp("link","Link Shopee / Vendor","url",row.link)+inp("notes","Catatan","text",row.notes);
       else if (sheet === "Guests") html = inp("name","Nama Tamu","text",row.name)+sel("group","Grup",["Keluarga","Teman","VIP"],row.group)+inp("pax","Pax","number",Number(row.pax||1))+sel("rsvp","RSVP",["Menunggu","Hadir","Tidak Hadir"],row.rsvp)+inp("phone","No. WA","text",row.phone);
       else if (sheet === "Vendors") html = inp("category","Kategori","text",row.category)+inp("name","Nama Vendor","text",row.name)+inp("contact","Kontak WA","text",row.contact)+inp("price","Harga (Rp)","number",Number(row.price||0))+sel("status","Status",["Survei","Deal","Lunas"],row.status)+inp("notes","Catatan","text",row.notes);
       document.getElementById("editTitle").textContent = `Edit ${sheet}`;
@@ -732,12 +754,13 @@
     async function addSeserahan() {
       const item = document.getElementById("sesItem").value.trim(); if (!item) return toast("Isi nama item seserahan dulu.");
       const estimated = Number(document.getElementById("sesEst").value || 0); const actual = Number(document.getElementById("sesAct").value || 0);
-      const payloadItem = { id: "s_" + Date.now(), category: document.getElementById("sesCategory").value.trim() || "Umum", item, estimated, actual, status: computeBudgetStatus(estimated, actual, actual > 0 ? "DP" : "Belum Lunas"), link: safeUrl(document.getElementById("sesLink").value), notes: document.getElementById("sesNotes").value.trim() };
+      const payloadItem = { id: "s_" + Date.now(), category: document.getElementById("sesCategory").value, item, estimated, actual, status: computeBudgetStatus(estimated, actual, actual > 0 ? "DP" : "Belum Lunas"), link: safeUrl(document.getElementById("sesLink").value), notes: document.getElementById("sesNotes").value.trim() };
       try {
         const res = await apiPost({ action: "saveItem", sheet: "Seserahan", userId: currentUser.userId, item: payloadItem });
         if (res && res.ok) await refreshData();
         else { state.seserahan.unshift(payloadItem); saveSesLocal(); renderAll(); }
       } catch (e) { state.seserahan.unshift(payloadItem); saveSesLocal(); renderAll(); }
+      document.getElementById("sesCategory").selectedIndex = 0;
       ["sesItem","sesEst","sesAct","sesLink","sesNotes"].forEach(id => { document.getElementById(id).value = ""; });
       toast("Seserahan tersimpan");
     }
