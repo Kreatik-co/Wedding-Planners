@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kreatik.co — Wedding Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdf8f5; --surface: #ffffff; --surface-2: #faf3ee; --ink: #2b2124; --muted: #7a6b70;
+      --primary: #c25e68; --primary-dark: #9e444e; --primary-soft: #fae9eb;
+      --accent: #c99b52; --accent-soft: #fdf5e4; --ok: #2f7a5f; --ok-soft: #e6f4ee;
+      --border: #efe3dc; --shadow: 0 14px 34px rgba(84, 44, 52, 0.08); --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Poppins', system-ui, sans-serif; color: var(--ink); min-height: 100vh;
+      background: radial-gradient(circle at 8% 0%, rgba(194,94,104,.14), transparent 42%), radial-gradient(circle at 95% 10%, rgba(201,155,82,.15), transparent 40%), var(--bg);
+    }
+    .hidden { display: none !important; }
+    .auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .auth-card { width: 100%; max-width: 900px; background: var(--surface); border: 1px solid var(--border); border-radius: 26px; box-shadow: var(--shadow); overflow: hidden; display: grid; grid-template-columns: 1.02fr 1fr; }
+    .auth-hero { background: linear-gradient(155deg, #4a232d 0%, #8b3f4b 56%, #c97b74 100%); color: #fffaf8; padding: 40px 36px; display: flex; flex-direction: column; justify-content: space-between; }
+    .auth-hero .tag { display: inline-block; background: rgba(255,255,255,.18); padding: 6px 14px; border-radius: 999px; font-size: 12px; width: fit-content; }
+    .auth-hero h1 { font-size: 32px; line-height: 1.2; margin: 18px 0 12px; font-weight: 700; }
+    .auth-hero ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; font-size: 13.5px; }
+    .auth-form { padding: 36px; }
+    .topbar { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: rgba(253,248,245,.88); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand-title { font-size: 22px; font-weight: 700; margin: 0; color: var(--primary-dark); }
+    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 22px 20px 64px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+    .kpi .label { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi .val { font-size: 20px; font-weight: 700; margin-top: 6px; }
+    .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .progress-track { height: 7px; background: var(--primary-soft); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 999px; }
+    .progress-fill.warn { background: #b91c1c; }
+    .nav-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 18px; }
+    .pill { border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 10px 16px; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .pill.active { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; border-color: transparent; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .card-head h2 { margin: 0; font-size: 20px; font-weight: 700; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px,1fr)); gap: 12px; background: var(--surface-2); border: 1px dashed #e3cfc6; padding: 14px; border-radius: 14px; margin-bottom: 16px; }
+    .stage-checks { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 14px; }
+    .stage-check { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border); padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .stage-check input { width: auto; margin: 0; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 11px; background: #fff; color: var(--ink); font-family: inherit; font-size: 13.5px; }
+    .field { margin-bottom: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 11px; padding: 10px 16px; font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn.ghost { background: var(--primary-soft); color: var(--primary-dark); }
+    .btn.danger { background: #fee2e2; color: #991b1b; }
+    .btn.sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+    .actions { display: flex; gap: 6px; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .chip { border: 1px solid var(--border); background: #fff; color: var(--muted); padding: 6px 12px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .chip.active { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { font-size: 11px; text-transform: uppercase; color: var(--muted); text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    td { padding: 12px; border-bottom: 1px solid #f6ede8; vertical-align: middle; }
+    .done-text { text-decoration: line-through; color: var(--muted); }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .b-ok { background: var(--ok-soft); color: var(--ok); }
+    .b-warn { background: var(--accent-soft); color: #8a5a00; }
+    .b-rose { background: var(--primary-soft); color: var(--primary-dark); }
+    .wa-link { color: var(--ok); font-weight: 600; text-decoration: none; background: var(--ok-soft); padding: 5px 10px; border-radius: 8px; font-size: 12px; }
+    .empty { text-align: center; padding: 28px 12px; color: var(--muted); }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(43,33,36,.45); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 18px; }
+    .modal-card { width: 100%; max-width: 540px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-head h3 { margin: 0; font-size: 18px; }
+    .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 12px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 80; background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 12px; font-size: 13px; opacity: 0; transform: translateY(10px); transition: all .22s ease; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 860px) { .auth-card { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div id="authView" class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-hero">
+        <div>
+          <div class="tag">Kreatik.co</div>
+          <h1>Rencanakan Hari Bahagia Lebih Tenang.</h1>
+          <p style="margin:0; opacity:.92; font-size:13.5px; line-height:1.65;">
+            Atur tahap acara sesuai kebutuhan kalian — mulai dari <strong>Prewedding</strong>, <strong>Lamaran</strong>, <strong>Akad</strong>, hingga <strong>Resepsi</strong>.
+          </p>
+          <ul>
+            <li>• Checklist otomatis sesuai tahap aktif</li>
+            <li>• Pantau anggaran, DP, dan pelunasan</li>
+            <li>• Daftar tamu RSVP &amp; kontak vendor WA</li>
+          </ul>
+        </div>
+        <div style="font-size:12px; opacity:.8; margin-top:28px;">Kreatik.co · Wedding Planner</div>
+      </div>
+      <div class="auth-form">
+        <div id="loginBox">
+          <h2 style="margin:0 0 4px; font-size:24px; font-weight:700;">Masuk Akun</h2>
+          <p class="brand-sub" style="margin:0 0 18px;">Silakan masuk ke Kreatik.co.</p>
+          <div class="field"><label>Email</label><input id="loginEmail" type="email" value="demo@kreatik.co" /></div>
+          <div class="field"><label>Password</label><input id="loginPassword" type="password" value="demo123" /></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;">
+            <button id="btnLogin" class="btn" onclick="doLogin()">Masuk</button>
+            <button class="btn ghost" onclick="toggleAuth('register')">Daftar Akun Baru</button>
+          </div>
+        </div>
+        <div id="registerBox" class="hidden">
+          <h2 style="margin:0 0 4px; font-size:24px; font-weight:700;">Buat Akun</h2>
+          <p class="brand-sub" style="margin:0 0 14px;">Pilih tahap acara yang benar-benar kalian jalankan.</p>
+          <div class="field"><label>Nama Pasangan</label><input id="regCouple" placeholder="Contoh: Andi &amp; Maya" /></div>
+          <div class="field"><label>Email</label><input id="regEmail" type="email" placeholder="nama@email.com" /></div>
+          <div class="field"><label>Password</label><input id="regPassword" type="password" placeholder="Minimal 6 karakter" /></div>
+          <label>Tahap Acara Aktif</label>
+          <div class="stage-checks" id="regStages">
+            <label class="stage-check"><input type="checkbox" value="Prewedding" checked> Prewedding</label>
+            <label class="stage-check"><input type="checkbox" value="Lamaran" checked> Lamaran</label>
+            <label class="stage-check"><input type="checkbox" value="Akad" checked> Akad</label>
+            <label class="stage-check"><input type="checkbox" value="Resepsi" checked> Resepsi</label>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="field"><label>Tanggal Lamaran</label><input id="regEngagement" type="date" /></div>
+            <div class="field"><label>Tanggal Hari H</label><input id="regWedding" type="date" /></div>
+          </div>
+          <div class="field"><label>Total Budget (Rp)</label><input id="regBudget" type="number" value="100000000" /></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnRegister" class="btn" onclick="doRegister()">Daftar &amp; Buat Checklist</button>
+            <button class="btn ghost" onclick="toggleAuth('login')">Kembali Login</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div>
+          <h1 id="coupleTitle" class="brand-title">Kreatik.co</h1>
+          <div id="datesInfo" class="brand-sub"></div>
+        </div>
+        <div class="toolbar">
+          <button id="btnSync" class="btn ghost sm" onclick="refreshData()">↻ Sync</button>
+          <button class="btn danger sm" onclick="logout()">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="kpi-grid">
+        <div class="kpi" id="kpiEngagement"><div class="label">Countdown Lamaran</div><div id="cdEngagement" class="val">-</div><div class="sub">Tahap pertunangan</div></div>
+        <div class="kpi"><div class="label">Countdown Hari H</div><div id="cdWedding" class="val">-</div><div class="sub">Acara utama</div></div>
+        <div class="kpi"><div class="label">Progres Checklist</div><div id="statProgress" class="val">0%</div><div class="progress-track"><div id="barProgress" class="progress-fill" style="width:0%"></div></div></div>
+        <div class="kpi"><div class="label">Realisasi vs Budget</div><div id="statBudget" class="val">Rp 0</div><div id="subBudget" class="sub">Estimasi: Rp 0</div><div class="progress-track"><div id="barBudget" class="progress-fill" style="width:0%"></div></div></div>
+      </section>
+
+      <nav class="nav-pills">
+        <button class="pill active" data-tab="checklist" onclick="switchTab('checklist')">Checklist</button>
+        <button class="pill" data-tab="budget" onclick="switchTab('budget')">Budget</button>
+        <button class="pill" data-tab="guests" onclick="switchTab('guests')">Daftar Tamu</button>
+        <button class="pill" data-tab="vendors" onclick="switchTab('vendors')">Vendor</button>
+        <button class="pill" data-tab="profile" onclick="switchTab('profile')">Profil Acara</button>
+      </nav>
+
+      <section id="tab-checklist" class="card">
+        <div class="card-head">
+          <h2>Checklist Persiapan</h2>
+          <div class="toolbar" id="chkFilterBar"></div>
+        </div>
+        <div class="form-grid">
+          <div><label>Tahap</label><select id="chkCategory"></select></div>
+          <div><label>Judul Tugas</label><input id="chkTitle" placeholder="Contoh: Fitting kebaya akad" /></div>
+          <div><label>Jatuh Tempo</label><input id="chkDue" type="date" /></div>
+          <div><label>Catatan</label><input id="chkNotes" placeholder="Opsional" /></div>
+        </div>
+        <div class="toolbar">
+          <button class="btn sm" onclick="addChecklist()">+ Tambah Tugas</button>
+          <button class="btn ghost sm" onclick="generateAutoChecklist()">⚡ Isi Checklist Otomatis Tahap Aktif</button>
+        </div>
+        <div class="table-wrap" style="margin-top:14px;">
+          <table><thead><tr><th style="width:48px;">Done</th><th>Tahap</th><th>Tugas</th><th>Jatuh Tempo</th><th style="width:140px;">Aksi</th></tr></thead><tbody id="checklistBody"></tbody></table>
+        </div>
+      </section>
+
+      <section id="tab-budget" class="card hidden">
+        <div class="card-head">
+          <h2>Anggaran &amp; Pembayaran</h2>
+          <div class="toolbar" id="bdgFilterBar"></div>
+        </div>
+        <div class="form-grid">
+          <div><label>Tahap</label><select id="bdgCategory"></select></div>
+          <div><label>Item</label><input id="bdgItem" placeholder="Catering / Dekorasi" /></div>
+          <div><label>Estimasi (Rp)</label><input id="bdgEst" type="number" placeholder="0" /></div>
+          <div><label>Realisasi / DP (Rp)</label><input id="bdgAct" type="number" placeholder="0" /></div>
+          <div><label>Status</label><select id="bdgStatus"><option>Belum Bayar</option><option>DP</option><option>Lunas</option></select></div>
+        </div>
+        <button class="btn sm" onclick="addBudget()">+ Tambah Budget</button>
+        <div class="table-wrap" style="margin-top:14px;">
+          <table><thead><tr><th>Tahap</th><th>Item</th><th>Estimasi</th><th>Realisasi</th><th>Status</th><th style="width:140px;">Aksi</th></tr></thead><tbody id="budgetBody"></tbody></table>
+        </div>
+      </section>
+
+      <section id="tab-guests" class="card hidden">
+        <div class="card-head"><h2>Daftar Tamu &amp; RSVP</h2><input id="guestSearch" placeholder="Cari nama atau grup..." oninput="renderAll()" style="max-width:240px;" /></div>
+        <div class="form-grid">
+          <div><label>Nama Tamu</label><input id="gstName" placeholder="Keluarga / Nama" /></div>
+          <div><label>Grup</label><select id="gstGroup"><option>Keluarga</option><option>Teman</option><option>VIP</option></select></div>
+          <div><label>Pax</label><input id="gstPax" type="number" value="2" /></div>
+          <div><label>RSVP</label><select id="gstRsvp"><option>Menunggu</option><option>Hadir</option><option>Tidak Hadir</option></select></div>
+          <div><label>No. WA</label><input id="gstPhone" placeholder="628..." /></div>
+        </div>
+        <button class="btn sm" onclick="addGuest()">+ Tambah Tamu</button>
+        <div class="table-wrap" style="margin-top:14px;">
+          <table><thead><tr><th>Nama</th><th>Grup</th><th>Pax</th><th>RSVP</th><th>Kontak</th><th style="width:140px;">Aksi</th></tr></thead><tbody id="guestsBody"></tbody></table>
+        </div>
+      </section>
+
+      <section id="tab-vendors" class="card hidden">
+        <div class="card-head"><h2>Direktori Vendor</h2><input id="vendorSearch" placeholder="Cari vendor atau kategori..." oninput="renderAll()" style="max-width:240px;" /></div>
+        <div class="form-grid">
+          <div><label>Kategori</label><input id="vndCategory" placeholder="MUA, WO, Foto" /></div>
+          <div><label>Nama Vendor</label><input id="vndName" placeholder="Nama studio / tim" /></div>
+          <div><label>Kontak WA</label><input id="vndContact" placeholder="628..." /></div>
+          <div><label>Harga (Rp)</label><input id="vndPrice" type="number" placeholder="0" /></div>
+          <div><label>Status</label><select id="vndStatus"><option>Survei</option><option>Deal</option><option>Lunas</option></select></div>
+          <div><label>Catatan</label><input id="vndNotes" placeholder="Include paket" /></div>
+        </div>
+        <button class="btn sm" onclick="addVendor()">+ Tambah Vendor</button>
+        <div class="table-wrap" style="margin-top:14px;">
+          <table><thead><tr><th>Kategori</th><th>Vendor</th><th>Harga</th><th>Status</th><th>Kontak</th><th style="width:140px;">Aksi</th></tr></thead><tbody id="vendorsBody"></tbody></table>
+        </div>
+      </section>
+
+      <section id="tab-profile" class="card hidden">
+        <div class="card-head"><h2>Profil, Tahap Acara &amp; Tanggal</h2></div>
+        <div style="max-width:560px;">
+          <div class="field"><label>Nama Pasangan</label><input id="profCouple" /></div>
+          <label>Tahap Acara Aktif (hapus centang jika tidak ada)</label>
+          <div class="stage-checks" id="profStages">
+            <label class="stage-check"><input type="checkbox" value="Prewedding"> Prewedding</label>
+            <label class="stage-check"><input type="checkbox" value="Lamaran"> Lamaran</label>
+            <label class="stage-check"><input type="checkbox" value="Akad"> Akad</label>
+            <label class="stage-check"><input type="checkbox" value="Resepsi"> Resepsi</label>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="field"><label>Tanggal Lamaran</label><input id="profEngagement" type="date" /></div>
+            <div class="field"><label>Tanggal Hari H</label><input id="profWedding" type="date" /></div>
+          </div>
+          <div class="field"><label>Total Budget (Rp)</label><input id="profBudget" type="number" /></div>
+          <button class="btn" onclick="saveProfile()">Simpan Perubahan</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="editModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEditModal()">
+    <div class="modal-card">
+      <div class="modal-head"><h3 id="editTitle">Edit Data</h3><button class="btn ghost sm" onclick="closeEditModal()">✕</button></div>
+      <div id="editFields" class="modal-grid"></div>
+      <div class="modal-foot">
+        <button class="btn ghost sm" onclick="closeEditModal()">Batal</button>
+        <button id="btnSaveEdit" class="btn sm" onclick="submitEditModal()">Simpan Edit</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script>
+    const STORAGE_KEY = "kreatikco_user";
+    const STAGES_KEY = "kreatikco_stages_";
+    const ALL_STAGES = ["Prewedding", "Lamaran", "Akad", "Resepsi"];
+    const AUTO_TEMPLATES = {
+      Prewedding: [
+        ["Booking fotografer & MUA prewedding", "Diskusi konsep outdoor/indoor", 60],
+        ["Siapkan busana & properti prewedding", "Cek jadwal fitting", 35]
+      ],
+      Lamaran: [
+        ["Pesan seserahan & hantaran", "Sesuaikan jumlah kotak", 30],
+        ["Konfirmasi keluarga & konsumsi lamaran", "Cek daftar tamu inti", 20]
+      ],
+      Akad: [
+        ["Urus berkas KUA / catatan sipil", "Pastikan dokumen lengkap", 45],
+        ["Siapkan mahar & cincin nikah", "Cek ukiran nama", 21]
+      ],
+      Resepsi: [
+        ["Finalisasi dekorasi, catering & rundown", "Technical meeting WO", 14],
+        ["Cetak souvenir & kartu ucapan", "Konfirmasi jumlah pax", 10]
+      ]
+    };
+    const API_URL = "https://script.google.com/macros/s/AKfycbzS_2h-SgnjyEc2ctPjh7i3ypq6KXPDTVKIZJkJ2hzyuYv9GS0k6aBgu5bGSuJ0x9XK/exec";
+
+    let currentUser = null;
+    let activeStages = [...ALL_STAGES];
+    let state = { checklist: [], budget: [], guests: [], vendors: [] };
+    let filters = { chk: "Semua", bdg: "Semua" };
+    let editCtx = null;
+
+    const fmtRp = n => "Rp " + Number(n || 0).toLocaleString("id-ID");
+    const cleanWa = p => String(p || "").replace(/\D/g, "");
+    const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+    function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
+    function toggleAuth(mode) { document.getElementById("loginBox").classList.toggle("hidden", mode !== "login"); document.getElementById("registerBox").classList.toggle("hidden", mode !== "register"); }
+    async function apiPost(payload) { const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); return res.json(); }
+
+    function getCheckedStages(containerId) {
+      const vals = [...document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`)].map(i => i.value);
+      return vals.length ? vals : ["Akad", "Resepsi"];
+    }
+
+    function setCheckedStages(containerId, stages) {
+      document.querySelectorAll(`#${containerId} input[type="checkbox"]`).forEach(i => { i.checked = stages.includes(i.value); });
+    }
+
+    function syncStageUI() {
+      const stageOpts = activeStages.map(s => `<option>${esc(s)}</option>`).join("");
+      document.getElementById("chkCategory").innerHTML = stageOpts;
+      document.getElementById("bdgCategory").innerHTML = stageOpts;
+
+      const buildChips = (barId, key) => {
+        const list = ["Semua", ...activeStages];
+        if (!list.includes(filters[key])) filters[key] = "Semua";
+        document.getElementById(barId).innerHTML = list.map(s =>
+          `<button class="chip ${filters[key]===s?"active":""}" onclick="setFilter('${key}','${esc(s)}',this)">${esc(s)}</button>`
+        ).join("");
+      };
+      buildChips("chkFilterBar", "chk");
+      buildChips("bdgFilterBar", "bdg");
+
+      document.getElementById("kpiEngagement").classList.toggle("hidden", !activeStages.includes("Lamaran"));
+      setCheckedStages("profStages", activeStages);
+    }
+
+    async function doLogin() {
+      const btn = document.getElementById("btnLogin"); btn.disabled = true; toast("Memeriksa akun...");
+      try {
+        const res = await apiPost({ action: "login", email: document.getElementById("loginEmail").value.trim(), password: document.getElementById("loginPassword").value });
+        if (!res.ok) return toast(res.error || "Gagal login.");
+        currentUser = res.user;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser));
+        enterApp();
+      } catch (e) { toast("Koneksi gagal."); } finally { btn.disabled = false; }
+    }
+
+    async function doRegister() {
+      const btn = document.getElementById("btnRegister"); btn.disabled = true; toast("Mendaftarkan akun...");
+      const chosenStages = getCheckedStages("regStages");
+      try {
+        const res = await apiPost({
+          action: "register",
+          coupleName: document.getElementById("regCouple").value.trim(),
+          email: document.getElementById("regEmail").value.trim(),
+          password: document.getElementById("regPassword").value,
+          engagementDate: document.getElementById("regEngagement").value,
+          weddingDate: document.getElementById("regWedding").value,
+          totalBudget: Number(document.getElementById("regBudget").value || 0),
+          activeStages: chosenStages
+        });
+        if (!res.ok) return toast(res.error || "Gagal daftar.");
+        currentUser = res.user;
+        activeStages = chosenStages;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser));
+        localStorage.setItem(STAGES_KEY + currentUser.userId, JSON.stringify(activeStages));
+        enterApp(true);
+      } catch (e) { toast("Koneksi gagal."); } finally { btn.disabled = false; }
+    }
+
+    function logout() { localStorage.removeItem(STORAGE_KEY); currentUser = null; document.getElementById("appView").classList.add("hidden"); document.getElementById("authView").classList.remove("hidden"); }
+
+    async function enterApp(seedIfEmpty = false) {
+      document.getElementById("authView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      const savedStages = localStorage.getItem(STAGES_KEY + currentUser.userId);
+      activeStages = savedStages ? JSON.parse(savedStages) : [...ALL_STAGES];
+      fillProfile();
+      syncStageUI();
+      await refreshData();
+      if (seedIfEmpty && state.checklist.length === 0) {
+        await generateAutoChecklist(true);
+      }
+    }
+
+    function fillProfile() {
+      document.getElementById("coupleTitle").textContent = currentUser.coupleName || "Kreatik.co";
+      document.getElementById("datesInfo").textContent = `Tahap: ${activeStages.join(", ")} · Hari H: ${String(currentUser.weddingDate || "-").slice(0,10)}`;
+      document.getElementById("profCouple").value = currentUser.coupleName || "";
+      document.getElementById("profEngagement").value = String(currentUser.engagementDate || "").slice(0,10);
+      document.getElementById("profWedding").value = String(currentUser.weddingDate || "").slice(0,10);
+      document.getElementById("profBudget").value = currentUser.totalBudget || 0;
+      const calc = d => { if (!d) return "-"; const diff = Math.ceil((new Date(d) - new Date()) / 86400000); return diff >= 0 ? `${diff} hari` : "Selesai"; };
+      document.getElementById("cdEngagement").textContent = calc(currentUser.engagementDate);
+      document.getElementById("cdWedding").textContent = calc(currentUser.weddingDate);
+    }
+
+    async function generateAutoChecklist(silent = false) {
+      const existingTitles = new Set(state.checklist.map(c => `${c.category}|${String(c.title).toLowerCase()}`));
+      const now = Date.now();
+      let added = 0;
+      for (const stage of activeStages) {
+        for (const [title, notes, days] of (AUTO_TEMPLATES[stage] || [])) {
+          if (existingTitles.has(`${stage}|${title.toLowerCase()}`)) continue;
+          const due = new Date(now + days * 86400000).toISOString().slice(0, 10);
+          await apiPost({ action: "saveItem", sheet: "Checklist", userId: currentUser.userId, item: { category: stage, title, dueDate: due, notes, completed: false } });
+          added++;
+        }
+      }
+      await refreshData();
+      if (!silent) toast(added ? `${added} checklist otomatis ditambahkan` : "Checklist tahap aktif sudah lengkap");
+    }
+
+    async function refreshData() {
+      const btn = document.getElementById("btnSync"); btn.disabled = true;
+      try {
+        const res = await apiPost({ action: "getData", userId: currentUser.userId });
+        if (!res.ok) return toast(res.error || "Gagal sinkron.");
+        state = { checklist: res.checklist || [], budget: res.budget || [], guests: res.guests || [], vendors: res.vendors || [] };
+        renderAll();
+        toast("Data tersinkronisasi");
+      } finally { btn.disabled = false; }
+    }
+
+    function switchTab(tab) { document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.tab === tab)); ["checklist","budget","guests","vendors","profile"].forEach(id => document.getElementById("tab-"+id).classList.toggle("hidden", id !== tab)); }
+    function setFilter(key, val, el) { filters[key] = val; el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active")); el.classList.add("active"); renderAll(); }
+    function statusBadge(s) { const v = String(s || "").toLowerCase(); if (v.includes("lunas") || v.includes("hadir") || v.includes("deal")) return `<span class="badge b-ok">${esc(s)}</span>`; if (v.includes("dp") || v.includes("menunggu") || v.includes("survei")) return `<span class="badge b-warn">${esc(s)}</span>`; return `<span class="badge b-rose">${esc(s || "-")}</span>`; }
+
+    function renderAll() {
+      const scopedChk = state.checklist.filter(c => activeStages.includes(c.category));
+      const done = scopedChk.filter(c => String(c.completed).toUpperCase() === "TRUE" || c.completed === true).length;
+      const pct = scopedChk.length ? Math.round((done / scopedChk.length) * 100) : 0;
+      document.getElementById("statProgress").textContent = `${pct}%`; document.getElementById("barProgress").style.width = `${pct}%`;
+
+      const scopedBdg = state.budget.filter(b => activeStages.includes(b.category));
+      const est = scopedBdg.reduce((a, b) => a + Number(b.estimated || 0), 0);
+      const act = scopedBdg.reduce((a, b) => a + Number(b.actual || 0), 0);
+      const cap = Number(currentUser.totalBudget || 0) || est || 1;
+      document.getElementById("statBudget").textContent = fmtRp(act); document.getElementById("subBudget").textContent = `Estimasi: ${fmtRp(est)}`;
+      const bBar = document.getElementById("barBudget"); bBar.style.width = `${Math.min(100, Math.round((act / cap) * 100))}%`; bBar.classList.toggle("warn", currentUser.totalBudget > 0 && act > currentUser.totalBudget);
+
+      const chkRows = scopedChk.filter(c => filters.chk === "Semua" || c.category === filters.chk);
+      document.getElementById("checklistBody").innerHTML = chkRows.length ? chkRows.map(c => {
+        const isDone = String(c.completed).toUpperCase() === "TRUE" || c.completed === true;
+        return `<tr>
+          <td><input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleCheck('${esc(c.id)}', this.checked)"></td>
+          <td><span class="badge b-rose">${esc(c.category || "-")}</span></td>
+          <td><div class="${isDone ? "done-text" : ""}"><strong>${esc(c.title || "")}</strong></div><div class="brand-sub">${esc(c.notes || "")}</div></td>
+          <td>${esc(String(c.dueDate || "").slice(0,10) || "-")}</td>
+          <td class="actions"><button class="btn ghost sm" onclick="openEdit('Checklist','${esc(c.id)}')">Edit</button><button class="btn danger sm" onclick="deleteItem('Checklist','${esc(c.id)}')">Hapus</button></td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="5" class="empty">Belum ada checklist pada tahap ini.</td></tr>`;
+
+      const bdgRows = scopedBdg.filter(b => filters.bdg === "Semua" || b.category === filters.bdg);
+      document.getElementById("budgetBody").innerHTML = bdgRows.length ? bdgRows.map(b => `<tr>
+        <td><span class="badge b-rose">${esc(b.category || "-")}</span></td><td><strong>${esc(b.item || "")}</strong></td><td>${fmtRp(b.estimated)}</td><td>${fmtRp(b.actual)}</td><td>${statusBadge(b.status)}</td>
+        <td class="actions"><button class="btn ghost sm" onclick="openEdit('Budget','${esc(b.id)}')">Edit</button><button class="btn danger sm" onclick="deleteItem('Budget','${esc(b.id)}')">Hapus</button></td>
+      </tr>`).join("") : `<tr><td colspan="6" class="empty">Belum ada budget pada tahap ini.</td></tr>`;
+
+      const qG = (document.getElementById("guestSearch").value || "").toLowerCase();
+      const gstRows = state.guests.filter(g => !qG || `${g.name} ${g.group}`.toLowerCase().includes(qG));
+      document.getElementById("guestsBody").innerHTML = gstRows.length ? gstRows.map(g => {
+        const wa = cleanWa(g.phone);
+        return `<tr><td><strong>${esc(g.name || "")}</strong></td><td>${esc(g.group || "-")}</td><td>${Number(g.pax || 0)} pax</td><td>${statusBadge(g.rsvp)}</td><td>${wa ? `<a class="wa-link" href="https://wa.me/${wa}" target="_blank">WhatsApp</a>` : "-"}</td><td class="actions"><button class="btn ghost sm" onclick="openEdit('Guests','${esc(g.id)}')">Edit</button><button class="btn danger sm" onclick="deleteItem('Guests','${esc(g.id)}')">Hapus</button></td></tr>`;
+      }).join("") : `<tr><td colspan="6" class="empty">Belum ada tamu.</td></tr>`;
+
+      const qV = (document.getElementById("vendorSearch").value || "").toLowerCase();
+      const vndRows = state.vendors.filter(v => !qV || `${v.name} ${v.category}`.toLowerCase().includes(qV));
+      document.getElementById("vendorsBody").innerHTML = vndRows.length ? vndRows.map(v => {
+        const wa = cleanWa(v.contact);
+        return `<tr><td><span class="badge b-rose">${esc(v.category || "-")}</span></td><td><strong>${esc(v.name || "")}</strong><div class="brand-sub">${esc(v.notes || "")}</div></td><td>${fmtRp(v.price)}</td><td>${statusBadge(v.status)}</td><td>${wa ? `<a class="wa-link" href="https://wa.me/${wa}" target="_blank">WhatsApp</a>` : "-"}</td><td class="actions"><button class="btn ghost sm" onclick="openEdit('Vendors','${esc(v.id)}')">Edit</button><button class="btn danger sm" onclick="deleteItem('Vendors','${esc(v.id)}')">Hapus</button></td></tr>`;
+      }).join("") : `<tr><td colspan="6" class="empty">Belum ada vendor.</td></tr>`;
+    }
+
+    function openEdit(sheet, id) {
+      const keyMap = { Checklist: "checklist", Budget: "budget", Guests: "guests", Vendors: "vendors" };
+      const row = (state[keyMap[sheet]] || []).find(r => String(r.id) === String(id));
+      if (!row) return;
+      editCtx = { sheet, row };
+      const sel = (k, lbl, opts, val) => `<div><label>${lbl}</label><select id="ed_${k}">${opts.map(o => `<option ${String(val)===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
+      const inp = (k, lbl, t, val) => `<div><label>${lbl}</label><input id="ed_${k}" type="${t}" value="${esc(val ?? "")}" /></div>`;
+      let html = "";
+      if (sheet === "Checklist") html = sel("category","Tahap",ALL_STAGES,row.category)+inp("title","Judul Tugas","text",row.title)+inp("dueDate","Jatuh Tempo","date",String(row.dueDate||"").slice(0,10))+inp("notes","Catatan","text",row.notes);
+      else if (sheet === "Budget") html = sel("category","Tahap",ALL_STAGES,row.category)+inp("item","Item","text",row.item)+inp("estimated","Estimasi (Rp)","number",Number(row.estimated||0))+inp("actual","Realisasi / DP (Rp)","number",Number(row.actual||0))+sel("status","Status",["Belum Bayar","DP","Lunas"],row.status);
+      else if (sheet === "Guests") html = inp("name","Nama Tamu","text",row.name)+sel("group","Grup",["Keluarga","Teman","VIP"],row.group)+inp("pax","Pax","number",Number(row.pax||1))+sel("rsvp","RSVP",["Menunggu","Hadir","Tidak Hadir"],row.rsvp)+inp("phone","No. WA","text",row.phone);
+      else if (sheet === "Vendors") html = inp("category","Kategori","text",row.category)+inp("name","Nama Vendor","text",row.name)+inp("contact","Kontak WA","text",row.contact)+inp("price","Harga (Rp)","number",Number(row.price||0))+sel("status","Status",["Survei","Deal","Lunas"],row.status)+inp("notes","Catatan","text",row.notes);
+      document.getElementById("editTitle").textContent = `Edit ${sheet}`;
+      document.getElementById("editFields").innerHTML = html;
+      document.getElementById("editModal").classList.remove("hidden");
+    }
+
+    function closeEditModal() { editCtx = null; document.getElementById("editModal").classList.add("hidden"); }
+
+    async function submitEditModal() {
+      if (!editCtx) return;
+      const btn = document.getElementById("btnSaveEdit"); btn.disabled = true;
+      const updated = { ...editCtx.row };
+      document.querySelectorAll("#editFields [id^='ed_']").forEach(el => {
+        const k = el.id.replace("ed_", "");
+        updated[k] = el.type === "number" ? Number(el.value || 0) : el.value.trim();
+      });
+      try {
+        const res = await apiPost({ action: "saveItem", sheet: editCtx.sheet, userId: currentUser.userId, item: updated });
+        if (!res.ok) return toast(res.error || "Gagal simpan edit.");
+        closeEditModal();
+        await refreshData();
+        toast("Perubahan tersimpan");
+      } finally { btn.disabled = false; }
+    }
+
+    async function addChecklist() { const title = document.getElementById("chkTitle").value.trim(); if (!title) return toast("Isi judul tugas dulu."); await apiPost({ action: "saveItem", sheet: "Checklist", userId: currentUser.userId, item: { category: document.getElementById("chkCategory").value, title, dueDate: document.getElementById("chkDue").value, notes: document.getElementById("chkNotes").value.trim(), completed: false } }); document.getElementById("chkTitle").value = ""; document.getElementById("chkNotes").value = ""; refreshData(); }
+    async function toggleCheck(id, completed) { const row = state.checklist.find(c => String(c.id) === String(id)); if (!row) return; await apiPost({ action: "saveItem", sheet: "Checklist", userId: currentUser.userId, item: { ...row, completed } }); refreshData(); }
+    async function addBudget() { const item = document.getElementById("bdgItem").value.trim(); if (!item) return toast("Isi nama item budget."); await apiPost({ action: "saveItem", sheet: "Budget", userId: currentUser.userId, item: { category: document.getElementById("bdgCategory").value, item, estimated: Number(document.getElementById("bdgEst").value || 0), actual: Number(document.getElementById("bdgAct").value || 0), status: document.getElementById("bdgStatus").value } }); document.getElementById("bdgItem").value = ""; document.getElementById("bdgEst").value = ""; document.getElementById("bdgAct").value = ""; refreshData(); }
+    async function addGuest() { const name = document.getElementById("gstName").value.trim(); if (!name) return toast("Isi nama tamu."); await apiPost({ action: "saveItem", sheet: "Guests", userId: currentUser.userId, item: { name, group: document.getElementById("gstGroup").value, pax: Number(document.getElementById("gstPax").value || 1), rsvp: document.getElementById("gstRsvp").value, phone: document.getElementById("gstPhone").value.trim() } }); document.getElementById("gstName").value = ""; document.getElementById("gstPhone").value = ""; refreshData(); }
+    async function addVendor() { const name = document.getElementById("vndName").value.trim(); if (!name) return toast("Isi nama vendor."); await apiPost({ action: "saveItem", sheet: "Vendors", userId: currentUser.userId, item: { category: document.getElementById("vndCategory").value.trim(), name, contact: document.getElementById("vndContact").value.trim(), price: Number(document.getElementById("vndPrice").value || 0), status: document.getElementById("vndStatus").value, notes: document.getElementById("vndNotes").value.trim() } }); document.getElementById("vndName").value = ""; document.getElementById("vndNotes").value = ""; refreshData(); }
+    async function deleteItem(sheet, id) { if (!confirm("Hapus data ini?")) return; await apiPost({ action: "deleteItem", sheet, userId: currentUser.userId, id }); refreshData(); }
+
+    async function saveProfile() {
+      activeStages = getCheckedStages("profStages");
+      localStorage.setItem(STAGES_KEY + currentUser.userId, JSON.stringify(activeStages));
+      const profile = {
+        coupleName: document.getElementById("profCouple").value.trim(),
+        engagementDate: document.getElementById("profEngagement").value,
+        weddingDate: document.getElementById("profWedding").value,
+        totalBudget: Number(document.getElementById("profBudget").value || 0)
+      };
+      const res = await apiPost({ action: "updateProfile", userId: currentUser.userId, profile });
+      if (res.ok) {
+        currentUser = { ...currentUser, ...profile };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser));
+        fillProfile();
+        syncStageUI();
+        renderAll();
+        toast("Profil & tahap acara tersimpan");
+      }
+    }
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) { currentUser = JSON.parse(saved); enterApp(false); }
+  </script>
+</body>
+</html>
