@@ -6,120 +6,325 @@
   <title>Kreatik.co — Wedding Planner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fdf8f5; --surface: #ffffff; --surface-2: #faf3ee; --ink: #2b2124; --muted: #7a6b70;
-      --primary: #c25e68; --primary-dark: #9e444e; --primary-soft: #fae9eb;
-      --accent: #c99b52; --accent-soft: #fdf5e4; --ok: #2f7a5f; --ok-soft: #e6f4ee;
-      --border: #efe3dc; --shadow: 0 14px 34px rgba(84, 44, 52, 0.08); --radius: 18px;
+      --bg: #FBF8F6;
+      --card: #FFFFFF;
+      --ink: #241C1E;
+      --muted: #66625D;
+      --wine: #6B1F32;
+      --wine-soft: #F3E6E8;
+      --border: #E7E5E2;
+      --ok: #256D52;
+      --ok-soft: #E7F3EE;
+      --warn: #8A5A00;
+      --warn-soft: #FBF2DF;
+      --danger: #9B2C2C;
+      --danger-soft: #FDECEC;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 12px;
     }
+
     * { box-sizing: border-box; }
     body {
-      margin: 0; font-family: 'Poppins', system-ui, sans-serif; color: var(--ink); min-height: 100vh;
-      background: radial-gradient(circle at 8% 0%, rgba(194,94,104,.14), transparent 42%), radial-gradient(circle at 95% 10%, rgba(201,155,82,.15), transparent 40%), var(--bg);
+      margin: 0;
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--bg);
+      min-height: 100vh;
     }
     .hidden { display: none !important; }
-    .auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
-    .auth-card { width: 100%; max-width: 900px; background: var(--surface); border: 1px solid var(--border); border-radius: 26px; box-shadow: var(--shadow); overflow: hidden; display: grid; grid-template-columns: 1.02fr 1fr; }
-    .auth-hero { background: linear-gradient(155deg, #4a232d 0%, #8b3f4b 56%, #c97b74 100%); color: #fffaf8; padding: 40px 36px; display: flex; flex-direction: column; justify-content: space-between; }
-    .auth-hero .tag { display: inline-block; background: rgba(255,255,255,.18); padding: 6px 14px; border-radius: 999px; font-size: 12px; width: fit-content; }
-    .auth-hero h1 { font-size: 32px; line-height: 1.2; margin: 18px 0 12px; font-weight: 700; }
-    .auth-hero ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; font-size: 13.5px; }
-    .auth-form { padding: 36px; }
-    .topbar { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: rgba(253,248,245,.88); border-bottom: 1px solid var(--border); }
-    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .brand-title { font-size: 22px; font-weight: 700; margin: 0; color: var(--primary-dark); }
-    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 22px 20px 64px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 18px; }
-    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
-    .kpi .label { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-    .kpi .val { font-size: 20px; font-weight: 700; margin-top: 6px; }
-    .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .progress-track { height: 7px; background: var(--primary-soft); border-radius: 999px; overflow: hidden; margin-top: 10px; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 999px; }
-    .progress-fill.warn { background: #b91c1c; }
-    .nav-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 18px; }
-    .pill { border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 10px 16px; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .pill.active { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; border-color: transparent; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
-    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-    .card-head h2 { margin: 0; font-size: 20px; font-weight: 700; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px,1fr)); gap: 12px; background: var(--surface-2); border: 1px dashed #e3cfc6; padding: 14px; border-radius: 14px; margin-bottom: 16px; }
-    .stage-checks { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 14px; }
-    .stage-check { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border); padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-    .stage-check input { width: auto; margin: 0; }
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
-    input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 11px; background: #fff; color: var(--ink); font-family: inherit; font-size: 13.5px; }
-    .field { margin-bottom: 12px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 11px; padding: 10px 16px; font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; }
-    .btn:disabled { opacity: .55; cursor: not-allowed; }
-    .btn.ghost { background: var(--primary-soft); color: var(--primary-dark); }
-    .btn.danger { background: #fee2e2; color: #991b1b; }
-    .btn.sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
-    .actions { display: flex; gap: 6px; }
+
+    /* LOGO */
+    .logo-row { display: flex; align-items: center; gap: 10px; }
+    .logo-box {
+      width: 40px; height: 40px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--wine-soft);
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
+      color: var(--wine); font-weight: 600; font-size: 15px;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    /* AUTH (TAB BERGANTIAN + PENDAFTARAN 2 LANGKAH) */
+    .auth-wrap {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .auth-card {
+      width: 100%; max-width: 480px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 24px;
+    }
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--bg); padding: 6px; border-radius: var(--radius-md);
+      border: 1px solid var(--border); margin: 16px 0 20px;
+    }
+    .auth-tab {
+      min-height: 44px; border: 0; border-radius: var(--radius-sm);
+      background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 14px; font-weight: 500; cursor: pointer;
+    }
+    .auth-tab.active { background: var(--wine-soft); color: var(--wine); font-weight: 600; }
+    .step-indicator {
+      display: flex; gap: 8px; margin-bottom: 14px; font-size: 12px; color: var(--muted);
+    }
+    .step-pill {
+      flex: 1; text-align: center; padding: 8px 10px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg); font-weight: 500;
+    }
+    .step-pill.active { border-color: var(--wine); background: var(--wine-soft); color: var(--wine); font-weight: 600; }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--card); border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1080px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand-title { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 18px 16px 96px; }
+
+    /* DASHBOARD (HARI H PALING BESAR + 2 KARTU PROGRES) */
+    .hero-countdown {
+      background: var(--wine); color: #FFFFFF;
+      border-radius: var(--radius-lg); padding: 24px 22px; margin-bottom: 14px;
+    }
+    .hero-countdown .label { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.9; }
+    .hero-countdown .val { font-size: 38px; font-weight: 600; line-height: 1.15; margin: 6px 0; }
+    .hero-countdown .sub { font-size: 13px; opacity: 0.92; }
+
+    .progress-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 18px;
+    }
+    .kpi-card .label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .kpi-card .val { font-size: 22px; font-weight: 600; margin-top: 4px; color: var(--ink); }
+    .kpi-card .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .bar-track { height: 8px; background: var(--wine-soft); border-radius: 999px; overflow: hidden; margin-top: 12px; }
+    .bar-fill { height: 100%; background: var(--wine); border-radius: 999px; transition: width 0.25s ease; }
+    .bar-fill.warn { background: var(--danger); }
+
+    /* DESKTOP NAV */
+    .desktop-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .nav-btn {
+      min-height: 44px; padding: 0 18px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--card); color: var(--ink);
+      font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+    }
+    .nav-btn.active { background: var(--wine-soft); border-color: var(--wine); color: var(--wine); font-weight: 600; }
+
+    /* MOBILE BOTTOM NAV */
+    .bottom-nav {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: var(--card); border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr); gap: 4px;
+    }
+    .bottom-nav button {
+      min-height: 48px; border: 0; border-radius: var(--radius-sm);
+      background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 11px; font-weight: 500; cursor: pointer; padding: 4px 2px;
+    }
+    .bottom-nav button.active { background: var(--wine-soft); color: var(--wine); font-weight: 600; }
+
+    /* CARDS & FORMS */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .card-head h2 { margin: 0; font-size: 18px; font-weight: 600; }
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .chip { border: 1px solid var(--border); background: #fff; color: var(--muted); padding: 6px 12px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .chip.active { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary); }
+
+    .form-panel {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 6px; }
+    input, select {
+      width: 100%; min-height: 44px; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--card); color: var(--ink); font-family: inherit; font-size: 14px;
+    }
+    input:focus, select:focus { outline: 2px solid var(--wine); outline-offset: 0; border-color: var(--wine); }
+
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap input { padding-right: 44px; }
+    .pw-toggle {
+      position: absolute; right: 6px; min-width: 36px; min-height: 36px;
+      border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 14px;
+    }
+
+    .stage-checks { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
+    .stage-check {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+      padding: 0 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg); font-size: 13px; color: var(--ink); cursor: pointer;
+    }
+    .stage-check input { width: auto; min-height: auto; margin: 0; accent-color: var(--wine); }
+
+    .btn {
+      min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-sm);
+      background: var(--wine); color: #FFFFFF; font-family: inherit;
+      font-size: 14px; font-weight: 500; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn.secondary { background: var(--wine-soft); color: var(--wine); }
+    .btn.danger { background: var(--danger-soft); color: var(--danger); }
+    .btn.sm { min-height: 44px; padding: 0 12px; font-size: 13px; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .chip {
+      min-height: 44px; padding: 0 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .chip.active { background: var(--wine-soft); color: var(--wine); border-color: var(--wine); font-weight: 600; }
+
+    /* TABLE -> KARTU DI HP */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th { font-size: 11px; text-transform: uppercase; color: var(--muted); text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
-    td { padding: 12px; border-bottom: 1px solid #f6ede8; vertical-align: middle; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      font-size: 12px; font-weight: 500; color: var(--muted); text-align: left;
+      padding: 10px 12px; border-bottom: 1px solid var(--border);
+    }
+    td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     .done-text { text-decoration: line-through; color: var(--muted); }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; }
     .b-ok { background: var(--ok-soft); color: var(--ok); }
-    .b-warn { background: var(--accent-soft); color: #8a5a00; }
-    .b-rose { background: var(--primary-soft); color: var(--primary-dark); }
-    .wa-link { color: var(--ok); font-weight: 600; text-decoration: none; background: var(--ok-soft); padding: 5px 10px; border-radius: 8px; font-size: 12px; }
-    .empty { text-align: center; padding: 28px 12px; color: var(--muted); }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(43,33,36,.45); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 18px; }
-    .modal-card { width: 100%; max-width: 540px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); }
+    .b-warn { background: var(--warn-soft); color: var(--warn); }
+    .b-wine { background: var(--wine-soft); color: var(--wine); }
+    .wa-link {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+      border-radius: var(--radius-sm); background: var(--ok-soft); color: var(--ok);
+      text-decoration: none; font-size: 13px; font-weight: 500;
+    }
+    .empty { text-align: center; padding: 28px 14px; color: var(--muted); }
+
+    /* MODAL EDIT */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(36, 28, 30, 0.45);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 20px;
+    }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .modal-head h3 { margin: 0; font-size: 18px; }
-    .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 12px; }
-    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 80; background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 12px; font-size: 13px; opacity: 0; transform: translateY(10px); transition: all .22s ease; pointer-events: none; }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    @media (max-width: 860px) { .auth-card { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .modal-head h3 { margin: 0; font-size: 18px; font-weight: 600; }
+    .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 16px);
+      z-index: 80; background: var(--ink); color: #FFFFFF; padding: 12px 18px;
+      border-radius: var(--radius-sm); font-size: 13px; opacity: 0; pointer-events: none;
+      transition: all 0.2s ease; max-width: calc(100% - 32px); text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 768px) {
+      .progress-grid { grid-template-columns: 1fr; }
+      .desktop-nav { display: none; }
+      .bottom-nav { display: grid; }
+      .table-wrap { overflow: visible; }
+      table, thead, tbody, tr, th, td { display: block; width: 100%; }
+      thead { display: none; }
+      tr {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 10px;
+      }
+      td { border: 0; padding: 5px 0; }
+      td::before {
+        content: attr(data-label); display: block; font-size: 11px;
+        color: var(--muted); font-weight: 500; margin-bottom: 2px;
+      }
+      td.no-label::before { display: none; }
+      .actions .btn { flex: 1; }
+      .toast { bottom: 76px; }
+    }
   </style>
 </head>
 <body>
+  <!-- AUTH -->
   <div id="authView" class="auth-wrap">
     <div class="auth-card">
-      <div class="auth-hero">
+      <div class="logo-row">
+        <div class="logo-box" id="authLogoBox">K</div>
         <div>
-          <div class="tag">Kreatik.co</div>
-          <h1>Rencanakan Hari Bahagia Lebih Tenang.</h1>
-          <p style="margin:0; opacity:.92; font-size:13.5px; line-height:1.65;">
-            Atur tahap acara sesuai kebutuhan kalian — mulai dari <strong>Prewedding</strong>, <strong>Lamaran</strong>, <strong>Akad</strong>, hingga <strong>Resepsi</strong>.
-          </p>
-          <ul>
-            <li>• Checklist otomatis sesuai tahap aktif</li>
-            <li>• Pantau anggaran, DP, dan pelunasan</li>
-            <li>• Daftar tamu RSVP &amp; kontak vendor WA</li>
-          </ul>
+          <h1 class="brand-title">Kreatik.co</h1>
+          <div class="brand-sub">Wedding Planner</div>
         </div>
-        <div style="font-size:12px; opacity:.8; margin-top:28px;">Kreatik.co · Wedding Planner</div>
       </div>
-      <div class="auth-form">
-        <div id="loginBox">
-          <h2 style="margin:0 0 4px; font-size:24px; font-weight:700;">Masuk Akun</h2>
-          <p class="brand-sub" style="margin:0 0 18px;">Silakan masuk ke Kreatik.co.</p>
-          <div class="field"><label>Email</label><input id="loginEmail" type="email" value="demo@kreatik.co" /></div>
-          <div class="field"><label>Password</label><input id="loginPassword" type="password" value="demo123" /></div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;">
-            <button id="btnLogin" class="btn" onclick="doLogin()">Masuk</button>
-            <button class="btn ghost" onclick="toggleAuth('register')">Daftar Akun Baru</button>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabAuthLogin" class="auth-tab active" onclick="toggleAuth('login')">Masuk</button>
+        <button type="button" id="tabAuthRegister" class="auth-tab" onclick="toggleAuth('register')">Daftar</button>
+      </div>
+
+      <div id="loginBox">
+        <div class="field">
+          <label>Email</label>
+          <input id="loginEmail" name="loginEmail" type="email" value="demo@kreatik.co" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="pw-wrap">
+            <input id="loginPassword" name="loginPassword" type="password" value="kreatik123" />
+            <button type="button" class="pw-toggle" aria-label="Tampilkan password" onclick="togglePassword('loginPassword', this)">👁</button>
           </div>
         </div>
-        <div id="registerBox" class="hidden">
-          <h2 style="margin:0 0 4px; font-size:24px; font-weight:700;">Buat Akun</h2>
-          <p class="brand-sub" style="margin:0 0 14px;">Pilih tahap acara yang benar-benar kalian jalankan.</p>
-          <div class="field"><label>Nama Pasangan</label><input id="regCouple" placeholder="Contoh: Andi &amp; Maya" /></div>
-          <div class="field"><label>Email</label><input id="regEmail" type="email" placeholder="nama@email.com" /></div>
-          <div class="field"><label>Password</label><input id="regPassword" type="password" placeholder="Minimal 6 karakter" /></div>
+        <button id="btnLogin" type="button" class="btn" style="width:100%;" onclick="doLogin()">Masuk</button>
+      </div>
+
+      <div id="registerBox" class="hidden">
+        <div class="step-indicator">
+          <div id="stepInd1" class="step-pill active">1. Akun</div>
+          <div id="stepInd2" class="step-pill">2. Detail Acara</div>
+        </div>
+
+        <div id="regStep1">
+          <div class="field">
+            <label>Nama Pasangan</label>
+            <input id="regCouple" name="regCouple" placeholder="Contoh: Andi &amp; Maya" />
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input id="regEmail" name="regEmail" type="email" placeholder="nama@email.com" />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <div class="pw-wrap">
+              <input id="regPassword" name="regPassword" type="password" placeholder="Minimal 6 karakter" />
+              <button type="button" class="pw-toggle" aria-label="Tampilkan password" onclick="togglePassword('regPassword', this)">👁</button>
+            </div>
+          </div>
+          <button type="button" class="btn" style="width:100%;" onclick="setRegStep(2)">Lanjut ke Detail Acara</button>
+        </div>
+
+        <div id="regStep2" class="hidden">
           <label>Tahap Acara Aktif</label>
           <div class="stage-checks" id="regStages">
             <label class="stage-check"><input type="checkbox" value="Prewedding" checked> Prewedding</label>
@@ -127,156 +332,252 @@
             <label class="stage-check"><input type="checkbox" value="Akad" checked> Akad</label>
             <label class="stage-check"><input type="checkbox" value="Resepsi" checked> Resepsi</label>
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div class="field"><label>Tanggal Lamaran</label><input id="regEngagement" type="date" /></div>
-            <div class="field"><label>Tanggal Hari H</label><input id="regWedding" type="date" /></div>
+          <div class="field">
+            <label>Tanggal Lamaran (opsional)</label>
+            <input id="regEngagement" name="regEngagement" type="date" />
           </div>
-          <div class="field"><label>Total Budget (Rp)</label><input id="regBudget" type="number" value="100000000" /></div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="btnRegister" class="btn" onclick="doRegister()">Daftar &amp; Buat Checklist</button>
-            <button class="btn ghost" onclick="toggleAuth('login')">Kembali Login</button>
+          <div class="field">
+            <label>Tanggal Hari H</label>
+            <input id="regWedding" name="regWedding" type="date" />
+          </div>
+          <div class="field">
+            <label>Total Budget (Rp)</label>
+            <input id="regBudget" name="regBudget" type="number" value="100000000" />
+          </div>
+          <div class="actions">
+            <button type="button" class="btn secondary" style="flex:1;" onclick="setRegStep(1)">Kembali</button>
+            <button id="btnRegister" type="button" class="btn" style="flex:2;" onclick="doRegister()">Daftar &amp; Mulai</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- APP -->
   <div id="appView" class="hidden">
     <header class="topbar">
       <div class="topbar-inner">
-        <div>
-          <h1 id="coupleTitle" class="brand-title">Kreatik.co</h1>
-          <div id="datesInfo" class="brand-sub"></div>
+        <div class="logo-row">
+          <div class="logo-box" id="headerLogoBox">K</div>
+          <div>
+            <h1 id="coupleTitle" class="brand-title">Kreatik.co</h1>
+            <div id="datesInfo" class="brand-sub"></div>
+          </div>
         </div>
         <div class="toolbar">
-          <button id="btnSync" class="btn ghost sm" onclick="refreshData()">↻ Sync</button>
-          <button class="btn danger sm" onclick="logout()">Keluar</button>
+          <button id="btnSync" type="button" class="btn secondary sm" onclick="refreshData()">↻ Sync</button>
+          <button type="button" class="btn danger sm" onclick="logout()">Keluar</button>
         </div>
       </div>
     </header>
 
     <main class="container">
-      <section class="kpi-grid">
-        <div class="kpi" id="kpiEngagement"><div class="label">Countdown Lamaran</div><div id="cdEngagement" class="val">-</div><div class="sub">Tahap pertunangan</div></div>
-        <div class="kpi"><div class="label">Countdown Hari H</div><div id="cdWedding" class="val">-</div><div class="sub">Acara utama</div></div>
-        <div class="kpi"><div class="label">Progres Checklist</div><div id="statProgress" class="val">0%</div><div class="progress-track"><div id="barProgress" class="progress-fill" style="width:0%"></div></div></div>
-        <div class="kpi"><div class="label">Realisasi vs Budget</div><div id="statBudget" class="val">Rp 0</div><div id="subBudget" class="sub">Estimasi: Rp 0</div><div class="progress-track"><div id="barBudget" class="progress-fill" style="width:0%"></div></div></div>
+      <!-- COUNTDOWN HARI H PALING BESAR -->
+      <section class="hero-countdown">
+        <div class="label">Countdown Hari H</div>
+        <div id="cdWedding" class="val">-</div>
+        <div id="weddingDateLabel" class="sub">Siapkan momen terbaik kalian</div>
       </section>
 
-      <nav class="nav-pills">
-        <button class="pill active" data-tab="checklist" onclick="switchTab('checklist')">Checklist</button>
-        <button class="pill" data-tab="budget" onclick="switchTab('budget')">Budget</button>
-        <button class="pill" data-tab="guests" onclick="switchTab('guests')">Daftar Tamu</button>
-        <button class="pill" data-tab="vendors" onclick="switchTab('vendors')">Vendor</button>
-        <button class="pill" data-tab="profile" onclick="switchTab('profile')">Profil Acara</button>
+      <!-- DUA KARTU PROGRES -->
+      <section class="progress-grid">
+        <div class="kpi-card">
+          <div class="label">Progres Checklist</div>
+          <div id="statProgress" class="val">0%</div>
+          <div class="bar-track"><div id="barProgress" class="bar-fill" style="width:0%"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">Realisasi vs Budget</div>
+          <div id="statBudget" class="val">Rp 0</div>
+          <div id="subBudget" class="sub">Estimasi: Rp 0</div>
+          <div class="bar-track"><div id="barBudget" class="bar-fill" style="width:0%"></div></div>
+        </div>
+      </section>
+
+      <!-- DESKTOP NAV -->
+      <nav class="desktop-nav">
+        <button type="button" class="nav-btn active" data-tab="checklist" onclick="switchTab('checklist')">Checklist</button>
+        <button type="button" class="nav-btn" data-tab="budget" onclick="switchTab('budget')">Budget</button>
+        <button type="button" class="nav-btn" data-tab="guests" onclick="switchTab('guests')">Tamu</button>
+        <button type="button" class="nav-btn" data-tab="vendors" onclick="switchTab('vendors')">Vendor</button>
+        <button type="button" class="nav-btn" data-tab="profile" onclick="switchTab('profile')">Profil</button>
       </nav>
 
+      <!-- CHECKLIST -->
       <section id="tab-checklist" class="card">
         <div class="card-head">
           <h2>Checklist Persiapan</h2>
-          <div class="toolbar" id="chkFilterBar"></div>
+          <div class="toolbar">
+            <button type="button" class="btn sm" onclick="toggleFormPanel('chkFormPanel')">+ Tambah</button>
+            <button type="button" class="btn secondary sm" onclick="generateAutoChecklist()">⚡ Isi Otomatis</button>
+          </div>
         </div>
-        <div class="form-grid">
-          <div><label>Tahap</label><select id="chkCategory"></select></div>
-          <div><label>Judul Tugas</label><input id="chkTitle" placeholder="Contoh: Fitting kebaya akad" /></div>
-          <div><label>Jatuh Tempo</label><input id="chkDue" type="date" /></div>
-          <div><label>Catatan</label><input id="chkNotes" placeholder="Opsional" /></div>
+        <div class="toolbar" id="chkFilterBar" style="margin-bottom:14px;"></div>
+
+        <div id="chkFormPanel" class="form-panel hidden">
+          <div class="form-grid">
+            <div><label>Tahap</label><select id="chkCategory" name="chkCategory"></select></div>
+            <div><label>Judul Tugas</label><input id="chkTitle" name="chkTitle" placeholder="Contoh: Fitting kebaya akad" /></div>
+            <div><label>Jatuh Tempo</label><input id="chkDue" name="chkDue" type="date" /></div>
+            <div><label>Catatan</label><input id="chkNotes" name="chkNotes" placeholder="Opsional" /></div>
+          </div>
+          <button type="button" class="btn sm" onclick="addChecklist()">Simpan Tugas</button>
         </div>
-        <div class="toolbar">
-          <button class="btn sm" onclick="addChecklist()">+ Tambah Tugas</button>
-          <button class="btn ghost sm" onclick="generateAutoChecklist()">⚡ Isi Checklist Otomatis Tahap Aktif</button>
-        </div>
-        <div class="table-wrap" style="margin-top:14px;">
-          <table><thead><tr><th style="width:48px;">Done</th><th>Tahap</th><th>Tugas</th><th>Jatuh Tempo</th><th style="width:140px;">Aksi</th></tr></thead><tbody id="checklistBody"></tbody></table>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Done</th><th>Tahap</th><th>Tugas</th><th>Jatuh Tempo</th><th>Aksi</th></tr></thead>
+            <tbody id="checklistBody"></tbody>
+          </table>
         </div>
       </section>
 
+      <!-- BUDGET -->
       <section id="tab-budget" class="card hidden">
         <div class="card-head">
           <h2>Anggaran &amp; Pembayaran</h2>
-          <div class="toolbar" id="bdgFilterBar"></div>
+          <button type="button" class="btn sm" onclick="toggleFormPanel('bdgFormPanel')">+ Tambah</button>
         </div>
-        <div class="form-grid">
-          <div><label>Tahap</label><select id="bdgCategory"></select></div>
-          <div><label>Item</label><input id="bdgItem" placeholder="Catering / Dekorasi" /></div>
-          <div><label>Estimasi (Rp)</label><input id="bdgEst" type="number" placeholder="0" /></div>
-          <div><label>Realisasi / DP (Rp)</label><input id="bdgAct" type="number" placeholder="0" /></div>
-          <div><label>Status</label><select id="bdgStatus"><option>Belum Bayar</option><option>DP</option><option>Lunas</option></select></div>
+        <div class="toolbar" id="bdgFilterBar" style="margin-bottom:14px;"></div>
+
+        <div id="bdgFormPanel" class="form-panel hidden">
+          <div class="form-grid">
+            <div><label>Tahap</label><select id="bdgCategory" name="bdgCategory"></select></div>
+            <div><label>Item</label><input id="bdgItem" name="bdgItem" placeholder="Catering / Dekorasi" /></div>
+            <div><label>Estimasi (Rp)</label><input id="bdgEst" name="bdgEst" type="number" placeholder="0" /></div>
+            <div><label>Realisasi / DP (Rp)</label><input id="bdgAct" name="bdgAct" type="number" placeholder="0" /></div>
+            <div><label>Status</label><select id="bdgStatus" name="bdgStatus"><option>Belum Bayar</option><option>DP</option><option>Lunas</option></select></div>
+          </div>
+          <button type="button" class="btn sm" onclick="addBudget()">Simpan Budget</button>
         </div>
-        <button class="btn sm" onclick="addBudget()">+ Tambah Budget</button>
-        <div class="table-wrap" style="margin-top:14px;">
-          <table><thead><tr><th>Tahap</th><th>Item</th><th>Estimasi</th><th>Realisasi</th><th>Status</th><th style="width:140px;">Aksi</th></tr></thead><tbody id="budgetBody"></tbody></table>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tahap</th><th>Item</th><th>Estimasi</th><th>Realisasi</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="budgetBody"></tbody>
+          </table>
         </div>
       </section>
 
+      <!-- GUESTS -->
       <section id="tab-guests" class="card hidden">
-        <div class="card-head"><h2>Daftar Tamu &amp; RSVP</h2><input id="guestSearch" placeholder="Cari nama atau grup..." oninput="renderAll()" style="max-width:240px;" /></div>
-        <div class="form-grid">
-          <div><label>Nama Tamu</label><input id="gstName" placeholder="Keluarga / Nama" /></div>
-          <div><label>Grup</label><select id="gstGroup"><option>Keluarga</option><option>Teman</option><option>VIP</option></select></div>
-          <div><label>Pax</label><input id="gstPax" type="number" value="2" /></div>
-          <div><label>RSVP</label><select id="gstRsvp"><option>Menunggu</option><option>Hadir</option><option>Tidak Hadir</option></select></div>
-          <div><label>No. WA</label><input id="gstPhone" placeholder="628..." /></div>
+        <div class="card-head">
+          <h2>Daftar Tamu</h2>
+          <div class="toolbar">
+            <input id="guestSearch" name="guestSearch" placeholder="Cari tamu..." oninput="renderAll()" style="max-width:200px;" />
+            <button type="button" class="btn sm" onclick="toggleFormPanel('gstFormPanel')">+ Tambah</button>
+          </div>
         </div>
-        <button class="btn sm" onclick="addGuest()">+ Tambah Tamu</button>
-        <div class="table-wrap" style="margin-top:14px;">
-          <table><thead><tr><th>Nama</th><th>Grup</th><th>Pax</th><th>RSVP</th><th>Kontak</th><th style="width:140px;">Aksi</th></tr></thead><tbody id="guestsBody"></tbody></table>
+
+        <div id="gstFormPanel" class="form-panel hidden">
+          <div class="form-grid">
+            <div><label>Nama Tamu</label><input id="gstName" name="gstName" placeholder="Keluarga / Nama" /></div>
+            <div><label>Grup</label><select id="gstGroup" name="gstGroup"><option>Keluarga</option><option>Teman</option><option>VIP</option></select></div>
+            <div><label>Pax</label><input id="gstPax" name="gstPax" type="number" value="2" /></div>
+            <div><label>RSVP</label><select id="gstRsvp" name="gstRsvp"><option>Menunggu</option><option>Hadir</option><option>Tidak Hadir</option></select></div>
+            <div><label>No. WA</label><input id="gstPhone" name="gstPhone" placeholder="628..." /></div>
+          </div>
+          <button type="button" class="btn sm" onclick="addGuest()">Simpan Tamu</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nama</th><th>Grup</th><th>Pax</th><th>RSVP</th><th>Kontak</th><th>Aksi</th></tr></thead>
+            <tbody id="guestsBody"></tbody>
+          </table>
         </div>
       </section>
 
+      <!-- VENDORS -->
       <section id="tab-vendors" class="card hidden">
-        <div class="card-head"><h2>Direktori Vendor</h2><input id="vendorSearch" placeholder="Cari vendor atau kategori..." oninput="renderAll()" style="max-width:240px;" /></div>
-        <div class="form-grid">
-          <div><label>Kategori</label><input id="vndCategory" placeholder="MUA, WO, Foto" /></div>
-          <div><label>Nama Vendor</label><input id="vndName" placeholder="Nama studio / tim" /></div>
-          <div><label>Kontak WA</label><input id="vndContact" placeholder="628..." /></div>
-          <div><label>Harga (Rp)</label><input id="vndPrice" type="number" placeholder="0" /></div>
-          <div><label>Status</label><select id="vndStatus"><option>Survei</option><option>Deal</option><option>Lunas</option></select></div>
-          <div><label>Catatan</label><input id="vndNotes" placeholder="Include paket" /></div>
+        <div class="card-head">
+          <h2>Direktori Vendor</h2>
+          <div class="toolbar">
+            <input id="vendorSearch" name="vendorSearch" placeholder="Cari vendor..." oninput="renderAll()" style="max-width:200px;" />
+            <button type="button" class="btn sm" onclick="toggleFormPanel('vndFormPanel')">+ Tambah</button>
+          </div>
         </div>
-        <button class="btn sm" onclick="addVendor()">+ Tambah Vendor</button>
-        <div class="table-wrap" style="margin-top:14px;">
-          <table><thead><tr><th>Kategori</th><th>Vendor</th><th>Harga</th><th>Status</th><th>Kontak</th><th style="width:140px;">Aksi</th></tr></thead><tbody id="vendorsBody"></tbody></table>
+
+        <div id="vndFormPanel" class="form-panel hidden">
+          <div class="form-grid">
+            <div><label>Kategori</label><input id="vndCategory" name="vndCategory" placeholder="MUA, WO, Foto" /></div>
+            <div><label>Nama Vendor</label><input id="vndName" name="vndName" placeholder="Nama studio / tim" /></div>
+            <div><label>Kontak WA</label><input id="vndContact" name="vndContact" placeholder="628..." /></div>
+            <div><label>Harga (Rp)</label><input id="vndPrice" name="vndPrice" type="number" placeholder="0" /></div>
+            <div><label>Status</label><select id="vndStatus" name="vndStatus"><option>Survei</option><option>Deal</option><option>Lunas</option></select></div>
+            <div><label>Catatan</label><input id="vndNotes" name="vndNotes" placeholder="Include paket" /></div>
+          </div>
+          <button type="button" class="btn sm" onclick="addVendor()">Simpan Vendor</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kategori</th><th>Vendor</th><th>Harga</th><th>Status</th><th>Kontak</th><th>Aksi</th></tr></thead>
+            <tbody id="vendorsBody"></tbody>
+          </table>
         </div>
       </section>
 
+      <!-- PROFILE & LOGO -->
       <section id="tab-profile" class="card hidden">
-        <div class="card-head"><h2>Profil, Tahap Acara &amp; Tanggal</h2></div>
+        <div class="card-head"><h2>Profil, Logo &amp; Tahap Acara</h2></div>
         <div style="max-width:560px;">
-          <div class="field"><label>Nama Pasangan</label><input id="profCouple" /></div>
-          <label>Tahap Acara Aktif (hapus centang jika tidak ada)</label>
+          <div class="field">
+            <label>Logo Kreatik.co (PNG/JPG/SVG)</label>
+            <div class="toolbar">
+              <input id="logoUpload" type="file" accept="image/*" onchange="handleLogoUpload(event)" style="max-width:280px;" />
+              <button type="button" class="btn secondary sm" onclick="resetLogo()">Pakai Logo Repo / Default</button>
+            </div>
+          </div>
+          <div class="field"><label>Nama Pasangan</label><input id="profCouple" name="profCouple" /></div>
+          <label>Tahap Acara Aktif</label>
           <div class="stage-checks" id="profStages">
             <label class="stage-check"><input type="checkbox" value="Prewedding"> Prewedding</label>
             <label class="stage-check"><input type="checkbox" value="Lamaran"> Lamaran</label>
             <label class="stage-check"><input type="checkbox" value="Akad"> Akad</label>
             <label class="stage-check"><input type="checkbox" value="Resepsi"> Resepsi</label>
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-            <div class="field"><label>Tanggal Lamaran</label><input id="profEngagement" type="date" /></div>
-            <div class="field"><label>Tanggal Hari H</label><input id="profWedding" type="date" /></div>
+          <div class="form-grid">
+            <div class="field"><label>Tanggal Lamaran</label><input id="profEngagement" name="profEngagement" type="date" /></div>
+            <div class="field"><label>Tanggal Hari H</label><input id="profWedding" name="profWedding" type="date" /></div>
           </div>
-          <div class="field"><label>Total Budget (Rp)</label><input id="profBudget" type="number" /></div>
-          <button class="btn" onclick="saveProfile()">Simpan Perubahan</button>
+          <div class="field"><label>Total Budget (Rp)</label><input id="profBudget" name="profBudget" type="number" /></div>
+          <button type="button" class="btn" onclick="saveProfile()">Simpan Perubahan</button>
         </div>
       </section>
     </main>
+
+    <!-- NAVIGASI BAWAH DI HP -->
+    <nav class="bottom-nav">
+      <button type="button" class="active" data-tab="checklist" onclick="switchTab('checklist')">Checklist</button>
+      <button type="button" class="nav-btn-m" data-tab="budget" onclick="switchTab('budget')">Budget</button>
+      <button type="button" data-tab="guests" onclick="switchTab('guests')">Tamu</button>
+      <button type="button" data-tab="vendors" onclick="switchTab('vendors')">Vendor</button>
+      <button type="button" data-tab="profile" onclick="switchTab('profile')">Profil</button>
+    </nav>
   </div>
 
+  <!-- MODAL EDIT -->
   <div id="editModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEditModal()">
     <div class="modal-card">
-      <div class="modal-head"><h3 id="editTitle">Edit Data</h3><button class="btn ghost sm" onclick="closeEditModal()">✕</button></div>
+      <div class="modal-head">
+        <h3 id="editTitle">Edit Data</h3>
+        <button type="button" class="btn secondary sm" onclick="closeEditModal()">✕</button>
+      </div>
       <div id="editFields" class="modal-grid"></div>
       <div class="modal-foot">
-        <button class="btn ghost sm" onclick="closeEditModal()">Batal</button>
-        <button id="btnSaveEdit" class="btn sm" onclick="submitEditModal()">Simpan Edit</button>
+        <button type="button" class="btn secondary sm" onclick="closeEditModal()">Batal</button>
+        <button id="btnSaveEdit" type="button" class="btn sm" onclick="submitEditModal()">Simpan Edit</button>
       </div>
     </div>
   </div>
 
   <div id="toast" class="toast"></div>
+
   <script>
     const STORAGE_KEY = "kreatikco_user";
     const STAGES_KEY = "kreatikco_stages_";
+    const LOGO_KEY = "kreatikco_custom_logo";
     const ALL_STAGES = ["Prewedding", "Lamaran", "Akad", "Resepsi"];
     const AUTO_TEMPLATES = {
       Prewedding: [
@@ -308,36 +609,75 @@
     const cleanWa = p => String(p || "").replace(/\D/g, "");
     const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
-    function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
-    function toggleAuth(mode) { document.getElementById("loginBox").classList.toggle("hidden", mode !== "login"); document.getElementById("registerBox").classList.toggle("hidden", mode !== "register"); }
-    async function apiPost(payload) { const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); return res.json(); }
-
-    function getCheckedStages(containerId) {
-      const vals = [...document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`)].map(i => i.value);
-      return vals.length ? vals : ["Akad", "Resepsi"];
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function setCheckedStages(containerId, stages) {
-      document.querySelectorAll(`#${containerId} input[type="checkbox"]`).forEach(i => { i.checked = stages.includes(i.value); });
+    function renderLogo() {
+      const savedLogo = localStorage.getItem(LOGO_KEY);
+      const src = savedLogo || "logo.png";
+      ["authLogoBox", "headerLogoBox"].forEach(id => {
+        const box = document.getElementById(id);
+        if (!box) return;
+        box.innerHTML = `<img src="${src}" alt="Logo Kreatik.co" onerror="this.parentElement.textContent='K'">`;
+      });
     }
 
-    function syncStageUI() {
-      const stageOpts = activeStages.map(s => `<option>${esc(s)}</option>`).join("");
-      document.getElementById("chkCategory").innerHTML = stageOpts;
-      document.getElementById("bdgCategory").innerHTML = stageOpts;
-
-      const buildChips = (barId, key) => {
-        const list = ["Semua", ...activeStages];
-        if (!list.includes(filters[key])) filters[key] = "Semua";
-        document.getElementById(barId).innerHTML = list.map(s =>
-          `<button class="chip ${filters[key]===s?"active":""}" onclick="setFilter('${key}','${esc(s)}',this)">${esc(s)}</button>`
-        ).join("");
+    function handleLogoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem(LOGO_KEY, reader.result);
+        renderLogo();
+        toast("Logo diperbarui");
       };
-      buildChips("chkFilterBar", "chk");
-      buildChips("bdgFilterBar", "bdg");
+      reader.readAsDataURL(file);
+    }
 
-      document.getElementById("kpiEngagement").classList.toggle("hidden", !activeStages.includes("Lamaran"));
-      setCheckedStages("profStages", activeStages);
+    function resetLogo() {
+      localStorage.removeItem(LOGO_KEY);
+      renderLogo();
+      toast("Logo dikembalikan ke default");
+    }
+
+    function togglePassword(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.textContent = show ? "🙈" : "👁";
+    }
+
+    function toggleAuth(mode) {
+      document.getElementById("loginBox").classList.toggle("hidden", mode !== "login");
+      document.getElementById("registerBox").classList.toggle("hidden", mode !== "register");
+      document.getElementById("tabAuthLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabAuthRegister").classList.toggle("active", mode === "register");
+      if (mode === "register") setRegStep(1);
+    }
+
+    function setRegStep(step) {
+      document.getElementById("regStep1").classList.toggle("hidden", step !== 1);
+      document.getElementById("regStep2").classList.toggle("hidden", step !== 2);
+      document.getElementById("stepInd1").classList.toggle("active", step === 1);
+      document.getElementById("stepInd2").classList.toggle("active", step === 2);
+    }
+
+    function toggleFormPanel(panelId) {
+      document.getElementById(panelId).classList.toggle("hidden");
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
     }
 
     async function doLogin() {
@@ -347,7 +687,7 @@
         if (!res.ok) return toast(res.error || "Gagal login.");
         currentUser = res.user;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser));
-        enterApp();
+        enterApp(false);
       } catch (e) { toast("Koneksi gagal."); } finally { btn.disabled = false; }
     }
 
@@ -374,7 +714,36 @@
       } catch (e) { toast("Koneksi gagal."); } finally { btn.disabled = false; }
     }
 
-    function logout() { localStorage.removeItem(STORAGE_KEY); currentUser = null; document.getElementById("appView").classList.add("hidden"); document.getElementById("authView").classList.remove("hidden"); }
+    function logout() {
+      localStorage.removeItem(STORAGE_KEY);
+      currentUser = null;
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("authView").classList.remove("hidden");
+    }
+
+    function getCheckedStages(containerId) {
+      const vals = [...document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`)].map(i => i.value);
+      return vals.length ? vals : ["Akad", "Resepsi"];
+    }
+    function setCheckedStages(containerId, stages) {
+      document.querySelectorAll(`#${containerId} input[type="checkbox"]`).forEach(i => { i.checked = stages.includes(i.value); });
+    }
+
+    function syncStageUI() {
+      const stageOpts = activeStages.map(s => `<option>${esc(s)}</option>`).join("");
+      document.getElementById("chkCategory").innerHTML = stageOpts;
+      document.getElementById("bdgCategory").innerHTML = stageOpts;
+      const buildChips = (barId, key) => {
+        const list = ["Semua", ...activeStages];
+        if (!list.includes(filters[key])) filters[key] = "Semua";
+        document.getElementById(barId).innerHTML = list.map(s =>
+          `<button type="button" class="chip ${filters[key]===s?"active":""}" onclick="setFilter('${key}','${esc(s)}',this)">${esc(s)}</button>`
+        ).join("");
+      };
+      buildChips("chkFilterBar", "chk");
+      buildChips("bdgFilterBar", "bdg");
+      setCheckedStages("profStages", activeStages);
+    }
 
     async function enterApp(seedIfEmpty = false) {
       document.getElementById("authView").classList.add("hidden");
@@ -383,38 +752,42 @@
       activeStages = savedStages ? JSON.parse(savedStages) : [...ALL_STAGES];
       fillProfile();
       syncStageUI();
+      renderLogo();
       await refreshData();
-      if (seedIfEmpty && state.checklist.length === 0) {
-        await generateAutoChecklist(true);
-      }
+      if (seedIfEmpty && state.checklist.length === 0) await generateAutoChecklist(true);
     }
 
     function fillProfile() {
+      const weddingStr = String(currentUser.weddingDate || "").slice(0, 10);
       document.getElementById("coupleTitle").textContent = currentUser.coupleName || "Kreatik.co";
-      document.getElementById("datesInfo").textContent = `Tahap: ${activeStages.join(", ")} · Hari H: ${String(currentUser.weddingDate || "-").slice(0,10)}`;
+      document.getElementById("datesInfo").textContent = `Tahap: ${activeStages.join(", ")}`;
+      document.getElementById("weddingDateLabel").textContent = weddingStr ? `Tanggal Hari H: ${weddingStr}` : "Atur tanggal Hari H di tab Profil";
       document.getElementById("profCouple").value = currentUser.coupleName || "";
-      document.getElementById("profEngagement").value = String(currentUser.engagementDate || "").slice(0,10);
-      document.getElementById("profWedding").value = String(currentUser.weddingDate || "").slice(0,10);
+      document.getElementById("profEngagement").value = String(currentUser.engagementDate || "").slice(0, 10);
+      document.getElementById("profWedding").value = weddingStr;
       document.getElementById("profBudget").value = currentUser.totalBudget || 0;
-      const calc = d => { if (!d) return "-"; const diff = Math.ceil((new Date(d) - new Date()) / 86400000); return diff >= 0 ? `${diff} hari` : "Selesai"; };
-      document.getElementById("cdEngagement").textContent = calc(currentUser.engagementDate);
-      document.getElementById("cdWedding").textContent = calc(currentUser.weddingDate);
+      const calc = d => {
+        if (!d) return "-";
+        const diff = Math.ceil((new Date(d) - new Date()) / 86400000);
+        return diff >= 0 ? `${diff} Hari Lagi` : "Selesai";
+      };
+      document.getElementById("cdWedding").textContent = calc(weddingStr);
     }
 
     async function generateAutoChecklist(silent = false) {
-      const existingTitles = new Set(state.checklist.map(c => `${c.category}|${String(c.title).toLowerCase()}`));
+      const existing = new Set(state.checklist.map(c => `${c.category}|${String(c.title).toLowerCase()}`));
       const now = Date.now();
       let added = 0;
       for (const stage of activeStages) {
         for (const [title, notes, days] of (AUTO_TEMPLATES[stage] || [])) {
-          if (existingTitles.has(`${stage}|${title.toLowerCase()}`)) continue;
+          if (existing.has(`${stage}|${title.toLowerCase()}`)) continue;
           const due = new Date(now + days * 86400000).toISOString().slice(0, 10);
           await apiPost({ action: "saveItem", sheet: "Checklist", userId: currentUser.userId, item: { category: stage, title, dueDate: due, notes, completed: false } });
           added++;
         }
       }
       await refreshData();
-      if (!silent) toast(added ? `${added} checklist otomatis ditambahkan` : "Checklist tahap aktif sudah lengkap");
+      if (!silent) toast(added ? `${added} checklist ditambahkan` : "Checklist tahap aktif sudah lengkap");
     }
 
     async function refreshData() {
@@ -428,54 +801,91 @@
       } finally { btn.disabled = false; }
     }
 
-    function switchTab(tab) { document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.tab === tab)); ["checklist","budget","guests","vendors","profile"].forEach(id => document.getElementById("tab-"+id).classList.toggle("hidden", id !== tab)); }
-    function setFilter(key, val, el) { filters[key] = val; el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active")); el.classList.add("active"); renderAll(); }
-    function statusBadge(s) { const v = String(s || "").toLowerCase(); if (v.includes("lunas") || v.includes("hadir") || v.includes("deal")) return `<span class="badge b-ok">${esc(s)}</span>`; if (v.includes("dp") || v.includes("menunggu") || v.includes("survei")) return `<span class="badge b-warn">${esc(s)}</span>`; return `<span class="badge b-rose">${esc(s || "-")}</span>`; }
+    function switchTab(tab) {
+      document.querySelectorAll(".desktop-nav .nav-btn, .bottom-nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      ["checklist", "budget", "guests", "vendors", "profile"].forEach(id => document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab));
+    }
+
+    function setFilter(key, val, el) {
+      filters[key] = val;
+      el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      renderAll();
+    }
+
+    function statusBadge(s) {
+      const v = String(s || "").toLowerCase();
+      if (v.includes("lunas") || v.includes("hadir") || v.includes("deal")) return `<span class="badge b-ok">${esc(s)}</span>`;
+      if (v.includes("dp") || v.includes("menunggu") || v.includes("survei")) return `<span class="badge b-warn">${esc(s)}</span>`;
+      return `<span class="badge b-wine">${esc(s || "-")}</span>`;
+    }
 
     function renderAll() {
       const scopedChk = state.checklist.filter(c => activeStages.includes(c.category));
       const done = scopedChk.filter(c => String(c.completed).toUpperCase() === "TRUE" || c.completed === true).length;
       const pct = scopedChk.length ? Math.round((done / scopedChk.length) * 100) : 0;
-      document.getElementById("statProgress").textContent = `${pct}%`; document.getElementById("barProgress").style.width = `${pct}%`;
+      document.getElementById("statProgress").textContent = `${pct}% (${done}/${scopedChk.length})`;
+      document.getElementById("barProgress").style.width = `${pct}%`;
 
       const scopedBdg = state.budget.filter(b => activeStages.includes(b.category));
       const est = scopedBdg.reduce((a, b) => a + Number(b.estimated || 0), 0);
       const act = scopedBdg.reduce((a, b) => a + Number(b.actual || 0), 0);
       const cap = Number(currentUser.totalBudget || 0) || est || 1;
-      document.getElementById("statBudget").textContent = fmtRp(act); document.getElementById("subBudget").textContent = `Estimasi: ${fmtRp(est)}`;
-      const bBar = document.getElementById("barBudget"); bBar.style.width = `${Math.min(100, Math.round((act / cap) * 100))}%`; bBar.classList.toggle("warn", currentUser.totalBudget > 0 && act > currentUser.totalBudget);
+      document.getElementById("statBudget").textContent = fmtRp(act);
+      document.getElementById("subBudget").textContent = `Estimasi: ${fmtRp(est)}`;
+      const bBar = document.getElementById("barBudget");
+      bBar.style.width = `${Math.min(100, Math.round((act / cap) * 100))}%`;
+      bBar.classList.toggle("warn", currentUser.totalBudget > 0 && act > currentUser.totalBudget);
 
       const chkRows = scopedChk.filter(c => filters.chk === "Semua" || c.category === filters.chk);
       document.getElementById("checklistBody").innerHTML = chkRows.length ? chkRows.map(c => {
         const isDone = String(c.completed).toUpperCase() === "TRUE" || c.completed === true;
         return `<tr>
-          <td><input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleCheck('${esc(c.id)}', this.checked)"></td>
-          <td><span class="badge b-rose">${esc(c.category || "-")}</span></td>
-          <td><div class="${isDone ? "done-text" : ""}"><strong>${esc(c.title || "")}</strong></div><div class="brand-sub">${esc(c.notes || "")}</div></td>
-          <td>${esc(String(c.dueDate || "").slice(0,10) || "-")}</td>
-          <td class="actions"><button class="btn ghost sm" onclick="openEdit('Checklist','${esc(c.id)}')">Edit</button><button class="btn danger sm" onclick="deleteItem('Checklist','${esc(c.id)}')">Hapus</button></td>
+          <td class="no-label"><input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleCheck('${esc(c.id)}', this.checked)" style="width:22px;min-height:22px;"></td>
+          <td data-label="Tahap"><span class="badge b-wine">${esc(c.category || "-")}</span></td>
+          <td data-label="Tugas"><div class="${isDone ? "done-text" : ""}"><strong>${esc(c.title || "")}</strong></div><div class="brand-sub">${esc(c.notes || "")}</div></td>
+          <td data-label="Jatuh Tempo">${esc(String(c.dueDate || "").slice(0,10) || "-")}</td>
+          <td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Checklist','${esc(c.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Checklist','${esc(c.id)}')">Hapus</button></td>
         </tr>`;
       }).join("") : `<tr><td colspan="5" class="empty">Belum ada checklist pada tahap ini.</td></tr>`;
 
       const bdgRows = scopedBdg.filter(b => filters.bdg === "Semua" || b.category === filters.bdg);
       document.getElementById("budgetBody").innerHTML = bdgRows.length ? bdgRows.map(b => `<tr>
-        <td><span class="badge b-rose">${esc(b.category || "-")}</span></td><td><strong>${esc(b.item || "")}</strong></td><td>${fmtRp(b.estimated)}</td><td>${fmtRp(b.actual)}</td><td>${statusBadge(b.status)}</td>
-        <td class="actions"><button class="btn ghost sm" onclick="openEdit('Budget','${esc(b.id)}')">Edit</button><button class="btn danger sm" onclick="deleteItem('Budget','${esc(b.id)}')">Hapus</button></td>
-      </tr>`).join("") : `<tr><td colspan="6" class="empty">Belum ada budget pada tahap ini.</td></tr>`;
+        <td data-label="Tahap"><span class="badge b-wine">${esc(b.category || "-")}</span></td>
+        <td data-label="Item"><strong>${esc(b.item || "")}</strong></td>
+        <td data-label="Estimasi">${fmtRp(b.estimated)}</td>
+        <td data-label="Realisasi">${fmtRp(b.actual)}</td>
+        <td data-label="Status">${statusBadge(b.status)}</td>
+        <td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Budget','${esc(b.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Budget','${esc(b.id)}')">Hapus</button></td>
+      </tr>`).join("") : `<tr><td colspan="6" class="empty">Belum ada pos budget pada tahap ini.</td></tr>`;
 
       const qG = (document.getElementById("guestSearch").value || "").toLowerCase();
       const gstRows = state.guests.filter(g => !qG || `${g.name} ${g.group}`.toLowerCase().includes(qG));
       document.getElementById("guestsBody").innerHTML = gstRows.length ? gstRows.map(g => {
         const wa = cleanWa(g.phone);
-        return `<tr><td><strong>${esc(g.name || "")}</strong></td><td>${esc(g.group || "-")}</td><td>${Number(g.pax || 0)} pax</td><td>${statusBadge(g.rsvp)}</td><td>${wa ? `<a class="wa-link" href="https://wa.me/${wa}" target="_blank">WhatsApp</a>` : "-"}</td><td class="actions"><button class="btn ghost sm" onclick="openEdit('Guests','${esc(g.id)}')">Edit</button><button class="btn danger sm" onclick="deleteItem('Guests','${esc(g.id)}')">Hapus</button></td></tr>`;
-      }).join("") : `<tr><td colspan="6" class="empty">Belum ada tamu.</td></tr>`;
+        return `<tr>
+          <td data-label="Nama"><strong>${esc(g.name || "")}</strong></td>
+          <td data-label="Grup">${esc(g.group || "-")}</td>
+          <td data-label="Pax">${Number(g.pax || 0)} pax</td>
+          <td data-label="RSVP">${statusBadge(g.rsvp)}</td>
+          <td data-label="Kontak">${wa ? `<a class="wa-link" href="https://wa.me/${wa}" target="_blank">WhatsApp</a>` : "-"}</td>
+          <td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Guests','${esc(g.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Guests','${esc(g.id)}')">Hapus</button></td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="6" class="empty">Belum ada data tamu.</td></tr>`;
 
       const qV = (document.getElementById("vendorSearch").value || "").toLowerCase();
       const vndRows = state.vendors.filter(v => !qV || `${v.name} ${v.category}`.toLowerCase().includes(qV));
       document.getElementById("vendorsBody").innerHTML = vndRows.length ? vndRows.map(v => {
         const wa = cleanWa(v.contact);
-        return `<tr><td><span class="badge b-rose">${esc(v.category || "-")}</span></td><td><strong>${esc(v.name || "")}</strong><div class="brand-sub">${esc(v.notes || "")}</div></td><td>${fmtRp(v.price)}</td><td>${statusBadge(v.status)}</td><td>${wa ? `<a class="wa-link" href="https://wa.me/${wa}" target="_blank">WhatsApp</a>` : "-"}</td><td class="actions"><button class="btn ghost sm" onclick="openEdit('Vendors','${esc(v.id)}')">Edit</button><button class="btn danger sm" onclick="deleteItem('Vendors','${esc(v.id)}')">Hapus</button></td></tr>`;
-      }).join("") : `<tr><td colspan="6" class="empty">Belum ada vendor.</td></tr>`;
+        return `<tr>
+          <td data-label="Kategori"><span class="badge b-wine">${esc(v.category || "-")}</span></td>
+          <td data-label="Vendor"><strong>${esc(v.name || "")}</strong><div class="brand-sub">${esc(v.notes || "")}</div></td>
+          <td data-label="Harga">${fmtRp(v.price)}</td>
+          <td data-label="Status">${statusBadge(v.status)}</td>
+          <td data-label="Kontak">${wa ? `<a class="wa-link" href="https://wa.me/${wa}" target="_blank">WhatsApp</a>` : "-"}</td>
+          <td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Vendors','${esc(v.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Vendors','${esc(v.id)}')">Hapus</button></td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="6" class="empty">Belum ada vendor tersimpan.</td></tr>`;
     }
 
     function openEdit(sheet, id) {
@@ -534,13 +944,12 @@
       if (res.ok) {
         currentUser = { ...currentUser, ...profile };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser));
-        fillProfile();
-        syncStageUI();
-        renderAll();
+        fillProfile(); syncStageUI(); renderAll();
         toast("Profil & tahap acara tersimpan");
       }
     }
 
+    renderLogo();
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) { currentUser = JSON.parse(saved); enterApp(false); }
   </script>
