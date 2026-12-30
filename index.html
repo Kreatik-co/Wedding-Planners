@@ -9,107 +9,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FBF8F6;
-      --card: #FFFFFF;
-      --ink: #241C1E;
-      --muted: #66625D;
-      --wine: #6B1F32;
-      --wine-soft: #F3E6E8;
-      --border: #E7E5E2;
-      --ok: #256D52;
-      --ok-soft: #E7F3EE;
-      --warn: #8A5A00;
-      --warn-soft: #FBF2DF;
-      --danger: #9B2C2C;
-      --danger-soft: #FDECEC;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 12px;
+      --bg: #FBF8F6; --card: #FFFFFF; --ink: #241C1E; --muted: #66625D;
+      --wine: #6B1F32; --wine-soft: #F3E6E8; --border: #E7E5E2;
+      --ok: #256D52; --ok-soft: #E7F3EE; --warn: #8A5A00; --warn-soft: #FBF2DF;
+      --danger: #9B2C2C; --danger-soft: #FDECEC;
+      --radius-lg: 20px; --radius-md: 14px; --radius-sm: 12px;
     }
-
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--ink);
-      background: var(--bg);
-      min-height: 100vh;
-    }
+    body { margin: 0; font-family: 'Poppins', system-ui, -apple-system, sans-serif; font-size: 14px; line-height: 1.5; color: var(--ink); background: var(--bg); min-height: 100vh; }
     .hidden { display: none !important; }
 
-    /* LOGO */
     .logo-row { display: flex; align-items: center; gap: 10px; }
-    .logo-box {
-      width: 40px; height: 40px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--wine-soft);
-      display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
-      color: var(--wine); font-weight: 600; font-size: 15px;
-    }
+    .logo-box { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border); background: var(--wine-soft); display: grid; place-items: center; overflow: hidden; flex-shrink: 0; color: var(--wine); font-weight: 600; font-size: 15px; }
     .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
-    /* AUTH (TAB BERGANTIAN + PENDAFTARAN 2 LANGKAH) */
-    .auth-wrap {
-      min-height: 100vh;
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px;
-    }
-    .auth-card {
-      width: 100%; max-width: 480px;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); padding: 24px;
-    }
-    .auth-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      background: var(--bg); padding: 6px; border-radius: var(--radius-md);
-      border: 1px solid var(--border); margin: 16px 0 20px;
-    }
-    .auth-tab {
-      min-height: 44px; border: 0; border-radius: var(--radius-sm);
-      background: transparent; color: var(--muted); font-family: inherit;
-      font-size: 14px; font-weight: 500; cursor: pointer;
-    }
+    .auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .auth-card { width: 100%; max-width: 480px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg); padding: 6px; border-radius: var(--radius-md); border: 1px solid var(--border); margin: 16px 0 20px; }
+    .auth-tab { min-height: 44px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
     .auth-tab.active { background: var(--wine-soft); color: var(--wine); font-weight: 600; }
-    .step-indicator {
-      display: flex; gap: 8px; margin-bottom: 14px; font-size: 12px; color: var(--muted);
-    }
-    .step-pill {
-      flex: 1; text-align: center; padding: 8px 10px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border); background: var(--bg); font-weight: 500;
-    }
+    .step-indicator { display: flex; gap: 8px; margin-bottom: 14px; font-size: 12px; color: var(--muted); }
+    .step-pill { flex: 1; text-align: center; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); font-weight: 500; }
     .step-pill.active { border-color: var(--wine); background: var(--wine-soft); color: var(--wine); font-weight: 600; }
 
-    /* TOPBAR */
-    .topbar {
-      position: sticky; top: 0; z-index: 20;
-      background: var(--card); border-bottom: 1px solid var(--border);
-    }
-    .topbar-inner {
-      max-width: 1080px; margin: 0 auto; padding: 12px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
+    .topbar { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .brand-title { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
     .brand-sub { font-size: 12px; color: var(--muted); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 18px 16px 96px; }
 
-    .container { max-width: 1080px; margin: 0 auto; padding: 18px 16px 96px; }
-
-    /* DASHBOARD (HARI H PALING BESAR + 2 KARTU PROGRES) */
-    .hero-countdown {
-      background: var(--wine); color: #FFFFFF;
-      border-radius: var(--radius-lg); padding: 24px 22px; margin-bottom: 14px;
-    }
+    .hero-countdown { background: var(--wine); color: #FFFFFF; border-radius: var(--radius-lg); padding: 24px 22px; margin-bottom: 14px; }
     .hero-countdown .label { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.9; }
     .hero-countdown .val { font-size: 38px; font-weight: 600; line-height: 1.15; margin: 6px 0; }
     .hero-countdown .sub { font-size: 13px; opacity: 0.92; }
 
-    .progress-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px;
-    }
-    .kpi-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 18px;
-    }
+    .progress-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; }
     .kpi-card .label { font-size: 12px; color: var(--muted); font-weight: 500; }
     .kpi-card .val { font-size: 22px; font-weight: 600; margin-top: 4px; color: var(--ink); }
     .kpi-card .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
@@ -117,95 +52,46 @@
     .bar-fill { height: 100%; background: var(--wine); border-radius: 999px; transition: width 0.25s ease; }
     .bar-fill.warn { background: var(--danger); }
 
-    /* DESKTOP NAV */
     .desktop-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .nav-btn {
-      min-height: 44px; padding: 0 18px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border); background: var(--card); color: var(--ink);
-      font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
-    }
+    .nav-btn { min-height: 44px; padding: 0 18px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--card); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
     .nav-btn.active { background: var(--wine-soft); border-color: var(--wine); color: var(--wine); font-weight: 600; }
 
-    /* MOBILE BOTTOM NAV */
-    .bottom-nav {
-      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-      background: var(--card); border-top: 1px solid var(--border);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-      grid-template-columns: repeat(5, 1fr); gap: 4px;
-    }
-    .bottom-nav button {
-      min-height: 48px; border: 0; border-radius: var(--radius-sm);
-      background: transparent; color: var(--muted); font-family: inherit;
-      font-size: 11px; font-weight: 500; cursor: pointer; padding: 4px 2px;
-    }
+    .bottom-nav { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--card); border-top: 1px solid var(--border); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .bottom-nav button { min-height: 48px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 500; cursor: pointer; padding: 4px 2px; }
     .bottom-nav button.active { background: var(--wine-soft); color: var(--wine); font-weight: 600; }
 
-    /* CARDS & FORMS */
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px;
-    }
-    .card-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
     .card-head h2 { margin: 0; font-size: 18px; font-weight: 600; }
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-    .form-panel {
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px;
-    }
+    .form-panel { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .field { margin-bottom: 12px; }
     label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 6px; }
-    input, select {
-      width: 100%; min-height: 44px; padding: 10px 12px;
-      border: 1px solid var(--border); border-radius: var(--radius-sm);
-      background: var(--card); color: var(--ink); font-family: inherit; font-size: 14px;
-    }
+    input, select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); font-family: inherit; font-size: 14px; }
     input:focus, select:focus { outline: 2px solid var(--wine); outline-offset: 0; border-color: var(--wine); }
 
     .pw-wrap { position: relative; display: flex; align-items: center; }
     .pw-wrap input { padding-right: 44px; }
-    .pw-toggle {
-      position: absolute; right: 6px; min-width: 36px; min-height: 36px;
-      border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 14px;
-    }
+    .pw-toggle { position: absolute; right: 6px; min-width: 36px; min-height: 36px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 14px; }
 
     .stage-checks { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
-    .stage-check {
-      display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
-      padding: 0 14px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border); background: var(--bg); font-size: 13px; color: var(--ink); cursor: pointer;
-    }
+    .stage-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); font-size: 13px; color: var(--ink); cursor: pointer; }
     .stage-check input { width: auto; min-height: auto; margin: 0; accent-color: var(--wine); }
 
-    .btn {
-      min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-sm);
-      background: var(--wine); color: #FFFFFF; font-family: inherit;
-      font-size: 14px; font-weight: 500; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
+    .btn { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-sm); background: var(--wine); color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn.secondary { background: var(--wine-soft); color: var(--wine); }
     .btn.danger { background: var(--danger-soft); color: var(--danger); }
     .btn.sm { min-height: 44px; padding: 0 12px; font-size: 13px; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .chip {
-      min-height: 44px; padding: 0 14px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border); background: var(--card); color: var(--muted);
-      font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
-    }
+    .chip { min-height: 44px; padding: 0 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--card); color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
     .chip.active { background: var(--wine-soft); color: var(--wine); border-color: var(--wine); font-weight: 600; }
 
-    /* TABLE -> KARTU DI HP */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
-    th {
-      font-size: 12px; font-weight: 500; color: var(--muted); text-align: left;
-      padding: 10px 12px; border-bottom: 1px solid var(--border);
-    }
+    th { font-size: 12px; font-weight: 500; color: var(--muted); text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
     td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     .done-text { text-decoration: line-through; color: var(--muted); }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -214,35 +100,17 @@
     .b-ok { background: var(--ok-soft); color: var(--ok); }
     .b-warn { background: var(--warn-soft); color: var(--warn); }
     .b-wine { background: var(--wine-soft); color: var(--wine); }
-    .wa-link {
-      display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
-      border-radius: var(--radius-sm); background: var(--ok-soft); color: var(--ok);
-      text-decoration: none; font-size: 13px; font-weight: 500;
-    }
+    .wa-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--radius-sm); background: var(--ok-soft); color: var(--ok); text-decoration: none; font-size: 13px; font-weight: 500; }
     .empty { text-align: center; padding: 28px 14px; color: var(--muted); }
 
-    /* MODAL EDIT */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 60;
-      background: rgba(36, 28, 30, 0.45);
-      display: flex; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-card {
-      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); padding: 20px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(36, 28, 30, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .modal-head h3 { margin: 0; font-size: 18px; font-weight: 600; }
     .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 
-    .toast {
-      position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 16px);
-      z-index: 80; background: var(--ink); color: #FFFFFF; padding: 12px 18px;
-      border-radius: var(--radius-sm); font-size: 13px; opacity: 0; pointer-events: none;
-      transition: all 0.2s ease; max-width: calc(100% - 32px); text-align: center;
-    }
+    .toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 16px); z-index: 80; background: var(--ink); color: #FFFFFF; padding: 12px 18px; border-radius: var(--radius-sm); font-size: 13px; opacity: 0; pointer-events: none; transition: all 0.2s ease; max-width: calc(100% - 32px); text-align: center; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     @media (max-width: 768px) {
@@ -252,15 +120,9 @@
       .table-wrap { overflow: visible; }
       table, thead, tbody, tr, th, td { display: block; width: 100%; }
       thead { display: none; }
-      tr {
-        background: var(--card); border: 1px solid var(--border);
-        border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 10px;
-      }
+      tr { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 10px; }
       td { border: 0; padding: 5px 0; }
-      td::before {
-        content: attr(data-label); display: block; font-size: 11px;
-        color: var(--muted); font-weight: 500; margin-bottom: 2px;
-      }
+      td::before { content: attr(data-label); display: block; font-size: 11px; color: var(--muted); font-weight: 500; margin-bottom: 2px; }
       td.no-label::before { display: none; }
       .actions .btn { flex: 1; }
       .toast { bottom: 76px; }
@@ -268,7 +130,6 @@
   </style>
 </head>
 <body>
-  <!-- AUTH -->
   <div id="authView" class="auth-wrap">
     <div class="auth-card">
       <div class="logo-row">
@@ -304,16 +165,9 @@
           <div id="stepInd1" class="step-pill active">1. Akun</div>
           <div id="stepInd2" class="step-pill">2. Detail Acara</div>
         </div>
-
         <div id="regStep1">
-          <div class="field">
-            <label>Nama Pasangan</label>
-            <input id="regCouple" name="regCouple" placeholder="Contoh: Andi &amp; Maya" />
-          </div>
-          <div class="field">
-            <label>Email</label>
-            <input id="regEmail" name="regEmail" type="email" placeholder="nama@email.com" />
-          </div>
+          <div class="field"><label>Nama Pasangan</label><input id="regCouple" name="regCouple" placeholder="Contoh: Andi &amp; Maya" /></div>
+          <div class="field"><label>Email</label><input id="regEmail" name="regEmail" type="email" placeholder="nama@email.com" /></div>
           <div class="field">
             <label>Password</label>
             <div class="pw-wrap">
@@ -323,7 +177,6 @@
           </div>
           <button type="button" class="btn" style="width:100%;" onclick="setRegStep(2)">Lanjut ke Detail Acara</button>
         </div>
-
         <div id="regStep2" class="hidden">
           <label>Tahap Acara Aktif</label>
           <div class="stage-checks" id="regStages">
@@ -332,18 +185,9 @@
             <label class="stage-check"><input type="checkbox" value="Akad" checked> Akad</label>
             <label class="stage-check"><input type="checkbox" value="Resepsi" checked> Resepsi</label>
           </div>
-          <div class="field">
-            <label>Tanggal Lamaran (opsional)</label>
-            <input id="regEngagement" name="regEngagement" type="date" />
-          </div>
-          <div class="field">
-            <label>Tanggal Hari H</label>
-            <input id="regWedding" name="regWedding" type="date" />
-          </div>
-          <div class="field">
-            <label>Total Budget (Rp)</label>
-            <input id="regBudget" name="regBudget" type="number" value="100000000" />
-          </div>
+          <div class="field"><label>Tanggal Lamaran (opsional)</label><input id="regEngagement" name="regEngagement" type="date" /></div>
+          <div class="field"><label>Tanggal Hari H</label><input id="regWedding" name="regWedding" type="date" /></div>
+          <div class="field"><label>Total Budget (Rp)</label><input id="regBudget" name="regBudget" type="number" value="100000000" /></div>
           <div class="actions">
             <button type="button" class="btn secondary" style="flex:1;" onclick="setRegStep(1)">Kembali</button>
             <button id="btnRegister" type="button" class="btn" style="flex:2;" onclick="doRegister()">Daftar &amp; Mulai</button>
@@ -353,7 +197,6 @@
     </div>
   </div>
 
-  <!-- APP -->
   <div id="appView" class="hidden">
     <header class="topbar">
       <div class="topbar-inner">
@@ -372,14 +215,12 @@
     </header>
 
     <main class="container">
-      <!-- COUNTDOWN HARI H PALING BESAR -->
       <section class="hero-countdown">
         <div class="label">Countdown Hari H</div>
         <div id="cdWedding" class="val">-</div>
         <div id="weddingDateLabel" class="sub">Siapkan momen terbaik kalian</div>
       </section>
 
-      <!-- DUA KARTU PROGRES -->
       <section class="progress-grid">
         <div class="kpi-card">
           <div class="label">Progres Checklist</div>
@@ -389,12 +230,11 @@
         <div class="kpi-card">
           <div class="label">Realisasi vs Budget</div>
           <div id="statBudget" class="val">Rp 0</div>
-          <div id="subBudget" class="sub">Estimasi: Rp 0</div>
+          <div id="subBudget" class="sub">Estimasi: Rp 0 · Sisa: Rp 0</div>
           <div class="bar-track"><div id="barBudget" class="bar-fill" style="width:0%"></div></div>
         </div>
       </section>
 
-      <!-- DESKTOP NAV -->
       <nav class="desktop-nav">
         <button type="button" class="nav-btn active" data-tab="checklist" onclick="switchTab('checklist')">Checklist</button>
         <button type="button" class="nav-btn" data-tab="budget" onclick="switchTab('budget')">Budget</button>
@@ -413,7 +253,6 @@
           </div>
         </div>
         <div class="toolbar" id="chkFilterBar" style="margin-bottom:14px;"></div>
-
         <div id="chkFormPanel" class="form-panel hidden">
           <div class="form-grid">
             <div><label>Tahap</label><select id="chkCategory" name="chkCategory"></select></div>
@@ -423,12 +262,8 @@
           </div>
           <button type="button" class="btn sm" onclick="addChecklist()">Simpan Tugas</button>
         </div>
-
         <div class="table-wrap">
-          <table>
-            <thead><tr><th>Done</th><th>Tahap</th><th>Tugas</th><th>Jatuh Tempo</th><th>Aksi</th></tr></thead>
-            <tbody id="checklistBody"></tbody>
-          </table>
+          <table><thead><tr><th>Done</th><th>Tahap</th><th>Tugas</th><th>Jatuh Tempo</th><th>Aksi</th></tr></thead><tbody id="checklistBody"></tbody></table>
         </div>
       </section>
 
@@ -439,21 +274,33 @@
           <button type="button" class="btn sm" onclick="toggleFormPanel('bdgFormPanel')">+ Tambah</button>
         </div>
         <div class="toolbar" id="bdgFilterBar" style="margin-bottom:14px;"></div>
-
         <div id="bdgFormPanel" class="form-panel hidden">
           <div class="form-grid">
             <div><label>Tahap</label><select id="bdgCategory" name="bdgCategory"></select></div>
             <div><label>Item</label><input id="bdgItem" name="bdgItem" placeholder="Catering / Dekorasi" /></div>
+            <div><label>Nama Vendor</label><input id="bdgVendor" name="bdgVendor" placeholder="Contoh: Lensa Kita Studio" /></div>
             <div><label>Estimasi (Rp)</label><input id="bdgEst" name="bdgEst" type="number" placeholder="0" /></div>
             <div><label>Realisasi / DP (Rp)</label><input id="bdgAct" name="bdgAct" type="number" placeholder="0" /></div>
-            <div><label>Status</label><select id="bdgStatus" name="bdgStatus"><option>Belum Bayar</option><option>DP</option><option>Lunas</option></select></div>
+            <div><label>Tanggal Bayar / Jatuh Tempo</label><input id="bdgDate" name="bdgDate" type="date" /></div>
+            <div>
+              <label>Status Awal</label>
+              <select id="bdgStatus" name="bdgStatus">
+                <option>Belum Lunas</option>
+                <option>DP</option>
+                <option>Lunas</option>
+              </select>
+            </div>
           </div>
           <button type="button" class="btn sm" onclick="addBudget()">Simpan Budget</button>
         </div>
-
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Tahap</th><th>Item</th><th>Estimasi</th><th>Realisasi</th><th>Status</th><th>Aksi</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Tahap</th><th>Item &amp; Vendor</th><th>Estimasi</th><th>Realisasi</th>
+                <th>Sisa</th><th>Tanggal</th><th>Status</th><th>Aksi</th>
+              </tr>
+            </thead>
             <tbody id="budgetBody"></tbody>
           </table>
         </div>
@@ -468,7 +315,6 @@
             <button type="button" class="btn sm" onclick="toggleFormPanel('gstFormPanel')">+ Tambah</button>
           </div>
         </div>
-
         <div id="gstFormPanel" class="form-panel hidden">
           <div class="form-grid">
             <div><label>Nama Tamu</label><input id="gstName" name="gstName" placeholder="Keluarga / Nama" /></div>
@@ -479,12 +325,8 @@
           </div>
           <button type="button" class="btn sm" onclick="addGuest()">Simpan Tamu</button>
         </div>
-
         <div class="table-wrap">
-          <table>
-            <thead><tr><th>Nama</th><th>Grup</th><th>Pax</th><th>RSVP</th><th>Kontak</th><th>Aksi</th></tr></thead>
-            <tbody id="guestsBody"></tbody>
-          </table>
+          <table><thead><tr><th>Nama</th><th>Grup</th><th>Pax</th><th>RSVP</th><th>Kontak</th><th>Aksi</th></tr></thead><tbody id="guestsBody"></tbody></table>
         </div>
       </section>
 
@@ -497,7 +339,6 @@
             <button type="button" class="btn sm" onclick="toggleFormPanel('vndFormPanel')">+ Tambah</button>
           </div>
         </div>
-
         <div id="vndFormPanel" class="form-panel hidden">
           <div class="form-grid">
             <div><label>Kategori</label><input id="vndCategory" name="vndCategory" placeholder="MUA, WO, Foto" /></div>
@@ -509,16 +350,12 @@
           </div>
           <button type="button" class="btn sm" onclick="addVendor()">Simpan Vendor</button>
         </div>
-
         <div class="table-wrap">
-          <table>
-            <thead><tr><th>Kategori</th><th>Vendor</th><th>Harga</th><th>Status</th><th>Kontak</th><th>Aksi</th></tr></thead>
-            <tbody id="vendorsBody"></tbody>
-          </table>
+          <table><thead><tr><th>Kategori</th><th>Vendor</th><th>Harga</th><th>Status</th><th>Kontak</th><th>Aksi</th></tr></thead><tbody id="vendorsBody"></tbody></table>
         </div>
       </section>
 
-      <!-- PROFILE & LOGO -->
+      <!-- PROFILE -->
       <section id="tab-profile" class="card hidden">
         <div class="card-head"><h2>Profil, Logo &amp; Tahap Acara</h2></div>
         <div style="max-width:560px;">
@@ -547,23 +384,18 @@
       </section>
     </main>
 
-    <!-- NAVIGASI BAWAH DI HP -->
     <nav class="bottom-nav">
       <button type="button" class="active" data-tab="checklist" onclick="switchTab('checklist')">Checklist</button>
-      <button type="button" class="nav-btn-m" data-tab="budget" onclick="switchTab('budget')">Budget</button>
+      <button type="button" data-tab="budget" onclick="switchTab('budget')">Budget</button>
       <button type="button" data-tab="guests" onclick="switchTab('guests')">Tamu</button>
       <button type="button" data-tab="vendors" onclick="switchTab('vendors')">Vendor</button>
       <button type="button" data-tab="profile" onclick="switchTab('profile')">Profil</button>
     </nav>
   </div>
 
-  <!-- MODAL EDIT -->
   <div id="editModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEditModal()">
     <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="editTitle">Edit Data</h3>
-        <button type="button" class="btn secondary sm" onclick="closeEditModal()">✕</button>
-      </div>
+      <div class="modal-head"><h3 id="editTitle">Edit Data</h3><button type="button" class="btn secondary sm" onclick="closeEditModal()">✕</button></div>
       <div id="editFields" class="modal-grid"></div>
       <div class="modal-foot">
         <button type="button" class="btn secondary sm" onclick="closeEditModal()">Batal</button>
@@ -580,22 +412,10 @@
     const LOGO_KEY = "kreatikco_custom_logo";
     const ALL_STAGES = ["Prewedding", "Lamaran", "Akad", "Resepsi"];
     const AUTO_TEMPLATES = {
-      Prewedding: [
-        ["Booking fotografer & MUA prewedding", "Diskusi konsep outdoor/indoor", 60],
-        ["Siapkan busana & properti prewedding", "Cek jadwal fitting", 35]
-      ],
-      Lamaran: [
-        ["Pesan seserahan & hantaran", "Sesuaikan jumlah kotak", 30],
-        ["Konfirmasi keluarga & konsumsi lamaran", "Cek daftar tamu inti", 20]
-      ],
-      Akad: [
-        ["Urus berkas KUA / catatan sipil", "Pastikan dokumen lengkap", 45],
-        ["Siapkan mahar & cincin nikah", "Cek ukiran nama", 21]
-      ],
-      Resepsi: [
-        ["Finalisasi dekorasi, catering & rundown", "Technical meeting WO", 14],
-        ["Cetak souvenir & kartu ucapan", "Konfirmasi jumlah pax", 10]
-      ]
+      Prewedding: [["Booking fotografer & MUA prewedding", "Diskusi konsep outdoor/indoor", 60], ["Siapkan busana & properti prewedding", "Cek jadwal fitting", 35]],
+      Lamaran: [["Pesan seserahan & hantaran", "Sesuaikan jumlah kotak", 30], ["Konfirmasi keluarga & konsumsi lamaran", "Cek daftar tamu inti", 20]],
+      Akad: [["Urus berkas KUA / catatan sipil", "Pastikan dokumen lengkap", 45], ["Siapkan mahar & cincin nikah", "Cek ukiran nama", 21]],
+      Resepsi: [["Finalisasi dekorasi, catering & rundown", "Technical meeting WO", 14], ["Cetak souvenir & kartu ucapan", "Konfirmasi jumlah pax", 10]]
     };
     const API_URL = "https://script.google.com/macros/s/AKfycbzS_2h-SgnjyEc2ctPjh7i3ypq6KXPDTVKIZJkJ2hzyuYv9GS0k6aBgu5bGSuJ0x9XK/exec";
 
@@ -609,151 +429,57 @@
     const cleanWa = p => String(p || "").replace(/\D/g, "");
     const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg; el.classList.add("show");
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    function computeBudgetStatus(estimated, actual, chosenStatus) {
+      const est = Number(estimated || 0);
+      const act = Number(actual || 0);
+      if (est > 0 && act >= est) return "Lunas";
+      if (String(chosenStatus || "").toLowerCase() === "dp" && act > 0) return "DP";
+      if (act > 0) return "DP";
+      return "Belum Lunas";
     }
 
-    function renderLogo() {
-      const savedLogo = localStorage.getItem(LOGO_KEY);
-      const src = savedLogo || "logo.png";
-      ["authLogoBox", "headerLogoBox"].forEach(id => {
-        const box = document.getElementById(id);
-        if (!box) return;
-        box.innerHTML = `<img src="${src}" alt="Logo Kreatik.co" onerror="this.parentElement.textContent='K'">`;
-      });
-    }
-
-    function handleLogoUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        localStorage.setItem(LOGO_KEY, reader.result);
-        renderLogo();
-        toast("Logo diperbarui");
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function resetLogo() {
-      localStorage.removeItem(LOGO_KEY);
-      renderLogo();
-      toast("Logo dikembalikan ke default");
-    }
-
-    function togglePassword(inputId, btn) {
-      const inp = document.getElementById(inputId);
-      if (!inp) return;
-      const show = inp.type === "password";
-      inp.type = show ? "text" : "password";
-      btn.textContent = show ? "🙈" : "👁";
-    }
-
-    function toggleAuth(mode) {
-      document.getElementById("loginBox").classList.toggle("hidden", mode !== "login");
-      document.getElementById("registerBox").classList.toggle("hidden", mode !== "register");
-      document.getElementById("tabAuthLogin").classList.toggle("active", mode === "login");
-      document.getElementById("tabAuthRegister").classList.toggle("active", mode === "register");
-      if (mode === "register") setRegStep(1);
-    }
-
-    function setRegStep(step) {
-      document.getElementById("regStep1").classList.toggle("hidden", step !== 1);
-      document.getElementById("regStep2").classList.toggle("hidden", step !== 2);
-      document.getElementById("stepInd1").classList.toggle("active", step === 1);
-      document.getElementById("stepInd2").classList.toggle("active", step === 2);
-    }
-
-    function toggleFormPanel(panelId) {
-      document.getElementById(panelId).classList.toggle("hidden");
-    }
-
-    async function apiPost(payload) {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      return res.json();
-    }
+    function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
+    function renderLogo() { const src = localStorage.getItem(LOGO_KEY) || "logo.png"; ["authLogoBox","headerLogoBox"].forEach(id => { const b = document.getElementById(id); if (b) b.innerHTML = `<img src="${src}" alt="Logo Kreatik.co" onerror="this.parentElement.textContent='K'">`; }); }
+    function handleLogoUpload(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { localStorage.setItem(LOGO_KEY, r.result); renderLogo(); toast("Logo diperbarui"); }; r.readAsDataURL(f); }
+    function resetLogo() { localStorage.removeItem(LOGO_KEY); renderLogo(); toast("Logo dikembalikan ke default"); }
+    function togglePassword(id, btn) { const inp = document.getElementById(id); if (!inp) return; const show = inp.type === "password"; inp.type = show ? "text" : "password"; btn.textContent = show ? "🙈" : "👁"; }
+    function toggleAuth(mode) { document.getElementById("loginBox").classList.toggle("hidden", mode !== "login"); document.getElementById("registerBox").classList.toggle("hidden", mode !== "register"); document.getElementById("tabAuthLogin").classList.toggle("active", mode === "login"); document.getElementById("tabAuthRegister").classList.toggle("active", mode === "register"); if (mode === "register") setRegStep(1); }
+    function setRegStep(step) { document.getElementById("regStep1").classList.toggle("hidden", step !== 1); document.getElementById("regStep2").classList.toggle("hidden", step !== 2); document.getElementById("stepInd1").classList.toggle("active", step === 1); document.getElementById("stepInd2").classList.toggle("active", step === 2); }
+    function toggleFormPanel(id) { document.getElementById(id).classList.toggle("hidden"); }
+    async function apiPost(payload) { const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); return res.json(); }
 
     async function doLogin() {
       const btn = document.getElementById("btnLogin"); btn.disabled = true; toast("Memeriksa akun...");
-      try {
-        const res = await apiPost({ action: "login", email: document.getElementById("loginEmail").value.trim(), password: document.getElementById("loginPassword").value });
-        if (!res.ok) return toast(res.error || "Gagal login.");
-        currentUser = res.user;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser));
-        enterApp(false);
-      } catch (e) { toast("Koneksi gagal."); } finally { btn.disabled = false; }
+      try { const res = await apiPost({ action: "login", email: document.getElementById("loginEmail").value.trim(), password: document.getElementById("loginPassword").value }); if (!res.ok) return toast(res.error || "Gagal login."); currentUser = res.user; localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser)); enterApp(false); }
+      catch (e) { toast("Koneksi gagal."); } finally { btn.disabled = false; }
     }
-
     async function doRegister() {
       const btn = document.getElementById("btnRegister"); btn.disabled = true; toast("Mendaftarkan akun...");
       const chosenStages = getCheckedStages("regStages");
-      try {
-        const res = await apiPost({
-          action: "register",
-          coupleName: document.getElementById("regCouple").value.trim(),
-          email: document.getElementById("regEmail").value.trim(),
-          password: document.getElementById("regPassword").value,
-          engagementDate: document.getElementById("regEngagement").value,
-          weddingDate: document.getElementById("regWedding").value,
-          totalBudget: Number(document.getElementById("regBudget").value || 0),
-          activeStages: chosenStages
-        });
-        if (!res.ok) return toast(res.error || "Gagal daftar.");
-        currentUser = res.user;
-        activeStages = chosenStages;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser));
-        localStorage.setItem(STAGES_KEY + currentUser.userId, JSON.stringify(activeStages));
-        enterApp(true);
-      } catch (e) { toast("Koneksi gagal."); } finally { btn.disabled = false; }
+      try { const res = await apiPost({ action: "register", coupleName: document.getElementById("regCouple").value.trim(), email: document.getElementById("regEmail").value.trim(), password: document.getElementById("regPassword").value, engagementDate: document.getElementById("regEngagement").value, weddingDate: document.getElementById("regWedding").value, totalBudget: Number(document.getElementById("regBudget").value || 0), activeStages: chosenStages }); if (!res.ok) return toast(res.error || "Gagal daftar."); currentUser = res.user; activeStages = chosenStages; localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser)); localStorage.setItem(STAGES_KEY + currentUser.userId, JSON.stringify(activeStages)); enterApp(true); }
+      catch (e) { toast("Koneksi gagal."); } finally { btn.disabled = false; }
     }
-
-    function logout() {
-      localStorage.removeItem(STORAGE_KEY);
-      currentUser = null;
-      document.getElementById("appView").classList.add("hidden");
-      document.getElementById("authView").classList.remove("hidden");
-    }
-
-    function getCheckedStages(containerId) {
-      const vals = [...document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`)].map(i => i.value);
-      return vals.length ? vals : ["Akad", "Resepsi"];
-    }
-    function setCheckedStages(containerId, stages) {
-      document.querySelectorAll(`#${containerId} input[type="checkbox"]`).forEach(i => { i.checked = stages.includes(i.value); });
-    }
+    function logout() { localStorage.removeItem(STORAGE_KEY); currentUser = null; document.getElementById("appView").classList.add("hidden"); document.getElementById("authView").classList.remove("hidden"); }
+    function getCheckedStages(id) { const vals = [...document.querySelectorAll(`#${id} input[type="checkbox"]:checked`)].map(i => i.value); return vals.length ? vals : ["Akad", "Resepsi"]; }
+    function setCheckedStages(id, stages) { document.querySelectorAll(`#${id} input[type="checkbox"]`).forEach(i => { i.checked = stages.includes(i.value); }); }
 
     function syncStageUI() {
-      const stageOpts = activeStages.map(s => `<option>${esc(s)}</option>`).join("");
-      document.getElementById("chkCategory").innerHTML = stageOpts;
-      document.getElementById("bdgCategory").innerHTML = stageOpts;
+      const opts = activeStages.map(s => `<option>${esc(s)}</option>`).join("");
+      document.getElementById("chkCategory").innerHTML = opts;
+      document.getElementById("bdgCategory").innerHTML = opts;
       const buildChips = (barId, key) => {
         const list = ["Semua", ...activeStages];
         if (!list.includes(filters[key])) filters[key] = "Semua";
-        document.getElementById(barId).innerHTML = list.map(s =>
-          `<button type="button" class="chip ${filters[key]===s?"active":""}" onclick="setFilter('${key}','${esc(s)}',this)">${esc(s)}</button>`
-        ).join("");
+        document.getElementById(barId).innerHTML = list.map(s => `<button type="button" class="chip ${filters[key]===s?"active":""}" onclick="setFilter('${key}','${esc(s)}',this)">${esc(s)}</button>`).join("");
       };
-      buildChips("chkFilterBar", "chk");
-      buildChips("bdgFilterBar", "bdg");
+      buildChips("chkFilterBar", "chk"); buildChips("bdgFilterBar", "bdg");
       setCheckedStages("profStages", activeStages);
     }
 
     async function enterApp(seedIfEmpty = false) {
-      document.getElementById("authView").classList.add("hidden");
-      document.getElementById("appView").classList.remove("hidden");
-      const savedStages = localStorage.getItem(STAGES_KEY + currentUser.userId);
-      activeStages = savedStages ? JSON.parse(savedStages) : [...ALL_STAGES];
-      fillProfile();
-      syncStageUI();
-      renderLogo();
-      await refreshData();
+      document.getElementById("authView").classList.add("hidden"); document.getElementById("appView").classList.remove("hidden");
+      activeStages = JSON.parse(localStorage.getItem(STAGES_KEY + currentUser.userId) || "null") || [...ALL_STAGES];
+      fillProfile(); syncStageUI(); renderLogo(); await refreshData();
       if (seedIfEmpty && state.checklist.length === 0) await generateAutoChecklist(true);
     }
 
@@ -766,18 +492,13 @@
       document.getElementById("profEngagement").value = String(currentUser.engagementDate || "").slice(0, 10);
       document.getElementById("profWedding").value = weddingStr;
       document.getElementById("profBudget").value = currentUser.totalBudget || 0;
-      const calc = d => {
-        if (!d) return "-";
-        const diff = Math.ceil((new Date(d) - new Date()) / 86400000);
-        return diff >= 0 ? `${diff} Hari Lagi` : "Selesai";
-      };
+      const calc = d => { if (!d) return "-"; const diff = Math.ceil((new Date(d) - new Date()) / 86400000); return diff >= 0 ? `${diff} Hari Lagi` : "Selesai"; };
       document.getElementById("cdWedding").textContent = calc(weddingStr);
     }
 
     async function generateAutoChecklist(silent = false) {
       const existing = new Set(state.checklist.map(c => `${c.category}|${String(c.title).toLowerCase()}`));
-      const now = Date.now();
-      let added = 0;
+      const now = Date.now(); let added = 0;
       for (const stage of activeStages) {
         for (const [title, notes, days] of (AUTO_TEMPLATES[stage] || [])) {
           if (existing.has(`${stage}|${title.toLowerCase()}`)) continue;
@@ -792,33 +513,13 @@
 
     async function refreshData() {
       const btn = document.getElementById("btnSync"); btn.disabled = true;
-      try {
-        const res = await apiPost({ action: "getData", userId: currentUser.userId });
-        if (!res.ok) return toast(res.error || "Gagal sinkron.");
-        state = { checklist: res.checklist || [], budget: res.budget || [], guests: res.guests || [], vendors: res.vendors || [] };
-        renderAll();
-        toast("Data tersinkronisasi");
-      } finally { btn.disabled = false; }
+      try { const res = await apiPost({ action: "getData", userId: currentUser.userId }); if (!res.ok) return toast(res.error || "Gagal sinkron."); state = { checklist: res.checklist || [], budget: res.budget || [], guests: res.guests || [], vendors: res.vendors || [] }; renderAll(); toast("Data tersinkronisasi"); }
+      finally { btn.disabled = false; }
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll(".desktop-nav .nav-btn, .bottom-nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      ["checklist", "budget", "guests", "vendors", "profile"].forEach(id => document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab));
-    }
-
-    function setFilter(key, val, el) {
-      filters[key] = val;
-      el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      el.classList.add("active");
-      renderAll();
-    }
-
-    function statusBadge(s) {
-      const v = String(s || "").toLowerCase();
-      if (v.includes("lunas") || v.includes("hadir") || v.includes("deal")) return `<span class="badge b-ok">${esc(s)}</span>`;
-      if (v.includes("dp") || v.includes("menunggu") || v.includes("survei")) return `<span class="badge b-warn">${esc(s)}</span>`;
-      return `<span class="badge b-wine">${esc(s || "-")}</span>`;
-    }
+    function switchTab(tab) { document.querySelectorAll(".desktop-nav .nav-btn, .bottom-nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab)); ["checklist","budget","guests","vendors","profile"].forEach(id => document.getElementById("tab-"+id).classList.toggle("hidden", id !== tab)); }
+    function setFilter(key, val, el) { filters[key] = val; el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active")); el.classList.add("active"); renderAll(); }
+    function statusBadge(s) { const v = String(s || "").toLowerCase(); if (v.includes("lunas") || v.includes("hadir") || v.includes("deal")) return `<span class="badge b-ok">${esc(s)}</span>`; if (v.includes("dp") || v.includes("menunggu") || v.includes("survei")) return `<span class="badge b-warn">${esc(s)}</span>`; return `<span class="badge b-wine">${esc(s || "-")}</span>`; }
 
     function renderAll() {
       const scopedChk = state.checklist.filter(c => activeStages.includes(c.category));
@@ -830,9 +531,10 @@
       const scopedBdg = state.budget.filter(b => activeStages.includes(b.category));
       const est = scopedBdg.reduce((a, b) => a + Number(b.estimated || 0), 0);
       const act = scopedBdg.reduce((a, b) => a + Number(b.actual || 0), 0);
+      const sisaTotal = Math.max(0, est - act);
       const cap = Number(currentUser.totalBudget || 0) || est || 1;
       document.getElementById("statBudget").textContent = fmtRp(act);
-      document.getElementById("subBudget").textContent = `Estimasi: ${fmtRp(est)}`;
+      document.getElementById("subBudget").textContent = `Estimasi: ${fmtRp(est)} · Sisa: ${fmtRp(sisaTotal)}`;
       const bBar = document.getElementById("barBudget");
       bBar.style.width = `${Math.min(100, Math.round((act / cap) * 100))}%`;
       bBar.classList.toggle("warn", currentUser.totalBudget > 0 && act > currentUser.totalBudget);
@@ -840,52 +542,35 @@
       const chkRows = scopedChk.filter(c => filters.chk === "Semua" || c.category === filters.chk);
       document.getElementById("checklistBody").innerHTML = chkRows.length ? chkRows.map(c => {
         const isDone = String(c.completed).toUpperCase() === "TRUE" || c.completed === true;
-        return `<tr>
-          <td class="no-label"><input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleCheck('${esc(c.id)}', this.checked)" style="width:22px;min-height:22px;"></td>
-          <td data-label="Tahap"><span class="badge b-wine">${esc(c.category || "-")}</span></td>
-          <td data-label="Tugas"><div class="${isDone ? "done-text" : ""}"><strong>${esc(c.title || "")}</strong></div><div class="brand-sub">${esc(c.notes || "")}</div></td>
-          <td data-label="Jatuh Tempo">${esc(String(c.dueDate || "").slice(0,10) || "-")}</td>
-          <td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Checklist','${esc(c.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Checklist','${esc(c.id)}')">Hapus</button></td>
-        </tr>`;
+        return `<tr><td class="no-label"><input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleCheck('${esc(c.id)}', this.checked)" style="width:22px;min-height:22px;"></td><td data-label="Tahap"><span class="badge b-wine">${esc(c.category || "-")}</span></td><td data-label="Tugas"><div class="${isDone ? "done-text" : ""}"><strong>${esc(c.title || "")}</strong></div><div class="brand-sub">${esc(c.notes || "")}</div></td><td data-label="Jatuh Tempo">${esc(String(c.dueDate || "").slice(0,10) || "-")}</td><td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Checklist','${esc(c.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Checklist','${esc(c.id)}')">Hapus</button></td></tr>`;
       }).join("") : `<tr><td colspan="5" class="empty">Belum ada checklist pada tahap ini.</td></tr>`;
 
       const bdgRows = scopedBdg.filter(b => filters.bdg === "Semua" || b.category === filters.bdg);
-      document.getElementById("budgetBody").innerHTML = bdgRows.length ? bdgRows.map(b => `<tr>
-        <td data-label="Tahap"><span class="badge b-wine">${esc(b.category || "-")}</span></td>
-        <td data-label="Item"><strong>${esc(b.item || "")}</strong></td>
-        <td data-label="Estimasi">${fmtRp(b.estimated)}</td>
-        <td data-label="Realisasi">${fmtRp(b.actual)}</td>
-        <td data-label="Status">${statusBadge(b.status)}</td>
-        <td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Budget','${esc(b.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Budget','${esc(b.id)}')">Hapus</button></td>
-      </tr>`).join("") : `<tr><td colspan="6" class="empty">Belum ada pos budget pada tahap ini.</td></tr>`;
+      document.getElementById("budgetBody").innerHTML = bdgRows.length ? bdgRows.map(b => {
+        const estRow = Number(b.estimated || 0);
+        const actRow = Number(b.actual || 0);
+        const sisaRow = Math.max(0, estRow - actRow);
+        const autoStatus = computeBudgetStatus(estRow, actRow, b.status);
+        const dateStr = String(b.dueDate || b.date || "").slice(0, 10) || "-";
+        return `<tr>
+          <td data-label="Tahap"><span class="badge b-wine">${esc(b.category || "-")}</span></td>
+          <td data-label="Item & Vendor"><strong>${esc(b.item || "")}</strong><div class="brand-sub">${esc(b.vendor || "Vendor belum diisi")}</div></td>
+          <td data-label="Estimasi">${fmtRp(estRow)}</td>
+          <td data-label="Realisasi">${fmtRp(actRow)}</td>
+          <td data-label="Sisa"><strong>${fmtRp(sisaRow)}</strong></td>
+          <td data-label="Tanggal">${esc(dateStr)}</td>
+          <td data-label="Status">${statusBadge(autoStatus)}</td>
+          <td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Budget','${esc(b.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Budget','${esc(b.id)}')">Hapus</button></td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="8" class="empty">Belum ada pos budget pada tahap ini.</td></tr>`;
 
       const qG = (document.getElementById("guestSearch").value || "").toLowerCase();
       const gstRows = state.guests.filter(g => !qG || `${g.name} ${g.group}`.toLowerCase().includes(qG));
-      document.getElementById("guestsBody").innerHTML = gstRows.length ? gstRows.map(g => {
-        const wa = cleanWa(g.phone);
-        return `<tr>
-          <td data-label="Nama"><strong>${esc(g.name || "")}</strong></td>
-          <td data-label="Grup">${esc(g.group || "-")}</td>
-          <td data-label="Pax">${Number(g.pax || 0)} pax</td>
-          <td data-label="RSVP">${statusBadge(g.rsvp)}</td>
-          <td data-label="Kontak">${wa ? `<a class="wa-link" href="https://wa.me/${wa}" target="_blank">WhatsApp</a>` : "-"}</td>
-          <td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Guests','${esc(g.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Guests','${esc(g.id)}')">Hapus</button></td>
-        </tr>`;
-      }).join("") : `<tr><td colspan="6" class="empty">Belum ada data tamu.</td></tr>`;
+      document.getElementById("guestsBody").innerHTML = gstRows.length ? gstRows.map(g => { const wa = cleanWa(g.phone); return `<tr><td data-label="Nama"><strong>${esc(g.name || "")}</strong></td><td data-label="Grup">${esc(g.group || "-")}</td><td data-label="Pax">${Number(g.pax || 0)} pax</td><td data-label="RSVP">${statusBadge(g.rsvp)}</td><td data-label="Kontak">${wa ? `<a class="wa-link" href="https://wa.me/${wa}" target="_blank">WhatsApp</a>` : "-"}</td><td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Guests','${esc(g.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Guests','${esc(g.id)}')">Hapus</button></td></tr>`; }).join("") : `<tr><td colspan="6" class="empty">Belum ada data tamu.</td></tr>`;
 
       const qV = (document.getElementById("vendorSearch").value || "").toLowerCase();
       const vndRows = state.vendors.filter(v => !qV || `${v.name} ${v.category}`.toLowerCase().includes(qV));
-      document.getElementById("vendorsBody").innerHTML = vndRows.length ? vndRows.map(v => {
-        const wa = cleanWa(v.contact);
-        return `<tr>
-          <td data-label="Kategori"><span class="badge b-wine">${esc(v.category || "-")}</span></td>
-          <td data-label="Vendor"><strong>${esc(v.name || "")}</strong><div class="brand-sub">${esc(v.notes || "")}</div></td>
-          <td data-label="Harga">${fmtRp(v.price)}</td>
-          <td data-label="Status">${statusBadge(v.status)}</td>
-          <td data-label="Kontak">${wa ? `<a class="wa-link" href="https://wa.me/${wa}" target="_blank">WhatsApp</a>` : "-"}</td>
-          <td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Vendors','${esc(v.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Vendors','${esc(v.id)}')">Hapus</button></td>
-        </tr>`;
-      }).join("") : `<tr><td colspan="6" class="empty">Belum ada vendor tersimpan.</td></tr>`;
+      document.getElementById("vendorsBody").innerHTML = vndRows.length ? vndRows.map(v => { const wa = cleanWa(v.contact); return `<tr><td data-label="Kategori"><span class="badge b-wine">${esc(v.category || "-")}</span></td><td data-label="Vendor"><strong>${esc(v.name || "")}</strong><div class="brand-sub">${esc(v.notes || "")}</div></td><td data-label="Harga">${fmtRp(v.price)}</td><td data-label="Status">${statusBadge(v.status)}</td><td data-label="Kontak">${wa ? `<a class="wa-link" href="https://wa.me/${wa}" target="_blank">WhatsApp</a>` : "-"}</td><td class="actions no-label"><button type="button" class="btn secondary sm" onclick="openEdit('Vendors','${esc(v.id)}')">Edit</button><button type="button" class="btn danger sm" onclick="deleteItem('Vendors','${esc(v.id)}')">Hapus</button></td></tr>`; }).join("") : `<tr><td colspan="6" class="empty">Belum ada vendor tersimpan.</td></tr>`;
     }
 
     function openEdit(sheet, id) {
@@ -897,7 +582,7 @@
       const inp = (k, lbl, t, val) => `<div><label>${lbl}</label><input id="ed_${k}" type="${t}" value="${esc(val ?? "")}" /></div>`;
       let html = "";
       if (sheet === "Checklist") html = sel("category","Tahap",ALL_STAGES,row.category)+inp("title","Judul Tugas","text",row.title)+inp("dueDate","Jatuh Tempo","date",String(row.dueDate||"").slice(0,10))+inp("notes","Catatan","text",row.notes);
-      else if (sheet === "Budget") html = sel("category","Tahap",ALL_STAGES,row.category)+inp("item","Item","text",row.item)+inp("estimated","Estimasi (Rp)","number",Number(row.estimated||0))+inp("actual","Realisasi / DP (Rp)","number",Number(row.actual||0))+sel("status","Status",["Belum Bayar","DP","Lunas"],row.status);
+      else if (sheet === "Budget") html = sel("category","Tahap",ALL_STAGES,row.category)+inp("item","Item","text",row.item)+inp("vendor","Nama Vendor","text",row.vendor)+inp("estimated","Estimasi (Rp)","number",Number(row.estimated||0))+inp("actual","Realisasi / DP (Rp)","number",Number(row.actual||0))+inp("dueDate","Tanggal Bayar / Jatuh Tempo","date",String(row.dueDate||row.date||"").slice(0,10))+sel("status","Status Awal",["Belum Lunas","DP","Lunas"],computeBudgetStatus(row.estimated,row.actual,row.status));
       else if (sheet === "Guests") html = inp("name","Nama Tamu","text",row.name)+sel("group","Grup",["Keluarga","Teman","VIP"],row.group)+inp("pax","Pax","number",Number(row.pax||1))+sel("rsvp","RSVP",["Menunggu","Hadir","Tidak Hadir"],row.rsvp)+inp("phone","No. WA","text",row.phone);
       else if (sheet === "Vendors") html = inp("category","Kategori","text",row.category)+inp("name","Nama Vendor","text",row.name)+inp("contact","Kontak WA","text",row.contact)+inp("price","Harga (Rp)","number",Number(row.price||0))+sel("status","Status",["Survei","Deal","Lunas"],row.status)+inp("notes","Catatan","text",row.notes);
       document.getElementById("editTitle").textContent = `Edit ${sheet}`;
@@ -915,18 +600,37 @@
         const k = el.id.replace("ed_", "");
         updated[k] = el.type === "number" ? Number(el.value || 0) : el.value.trim();
       });
-      try {
-        const res = await apiPost({ action: "saveItem", sheet: editCtx.sheet, userId: currentUser.userId, item: updated });
-        if (!res.ok) return toast(res.error || "Gagal simpan edit.");
-        closeEditModal();
-        await refreshData();
-        toast("Perubahan tersimpan");
-      } finally { btn.disabled = false; }
+      if (editCtx.sheet === "Budget") updated.status = computeBudgetStatus(updated.estimated, updated.actual, updated.status);
+      try { const res = await apiPost({ action: "saveItem", sheet: editCtx.sheet, userId: currentUser.userId, item: updated }); if (!res.ok) return toast(res.error || "Gagal simpan edit."); closeEditModal(); await refreshData(); toast("Perubahan tersimpan"); }
+      finally { btn.disabled = false; }
     }
 
     async function addChecklist() { const title = document.getElementById("chkTitle").value.trim(); if (!title) return toast("Isi judul tugas dulu."); await apiPost({ action: "saveItem", sheet: "Checklist", userId: currentUser.userId, item: { category: document.getElementById("chkCategory").value, title, dueDate: document.getElementById("chkDue").value, notes: document.getElementById("chkNotes").value.trim(), completed: false } }); document.getElementById("chkTitle").value = ""; document.getElementById("chkNotes").value = ""; refreshData(); }
     async function toggleCheck(id, completed) { const row = state.checklist.find(c => String(c.id) === String(id)); if (!row) return; await apiPost({ action: "saveItem", sheet: "Checklist", userId: currentUser.userId, item: { ...row, completed } }); refreshData(); }
-    async function addBudget() { const item = document.getElementById("bdgItem").value.trim(); if (!item) return toast("Isi nama item budget."); await apiPost({ action: "saveItem", sheet: "Budget", userId: currentUser.userId, item: { category: document.getElementById("bdgCategory").value, item, estimated: Number(document.getElementById("bdgEst").value || 0), actual: Number(document.getElementById("bdgAct").value || 0), status: document.getElementById("bdgStatus").value } }); document.getElementById("bdgItem").value = ""; document.getElementById("bdgEst").value = ""; document.getElementById("bdgAct").value = ""; refreshData(); }
+
+    async function addBudget() {
+      const item = document.getElementById("bdgItem").value.trim();
+      if (!item) return toast("Isi nama item budget.");
+      const estimated = Number(document.getElementById("bdgEst").value || 0);
+      const actual = Number(document.getElementById("bdgAct").value || 0);
+      const status = computeBudgetStatus(estimated, actual, document.getElementById("bdgStatus").value);
+      await apiPost({
+        action: "saveItem", sheet: "Budget", userId: currentUser.userId,
+        item: {
+          category: document.getElementById("bdgCategory").value,
+          item,
+          vendor: document.getElementById("bdgVendor").value.trim(),
+          estimated,
+          actual,
+          dueDate: document.getElementById("bdgDate").value,
+          status
+        }
+      });
+      document.getElementById("bdgItem").value = ""; document.getElementById("bdgVendor").value = "";
+      document.getElementById("bdgEst").value = ""; document.getElementById("bdgAct").value = ""; document.getElementById("bdgDate").value = "";
+      refreshData();
+    }
+
     async function addGuest() { const name = document.getElementById("gstName").value.trim(); if (!name) return toast("Isi nama tamu."); await apiPost({ action: "saveItem", sheet: "Guests", userId: currentUser.userId, item: { name, group: document.getElementById("gstGroup").value, pax: Number(document.getElementById("gstPax").value || 1), rsvp: document.getElementById("gstRsvp").value, phone: document.getElementById("gstPhone").value.trim() } }); document.getElementById("gstName").value = ""; document.getElementById("gstPhone").value = ""; refreshData(); }
     async function addVendor() { const name = document.getElementById("vndName").value.trim(); if (!name) return toast("Isi nama vendor."); await apiPost({ action: "saveItem", sheet: "Vendors", userId: currentUser.userId, item: { category: document.getElementById("vndCategory").value.trim(), name, contact: document.getElementById("vndContact").value.trim(), price: Number(document.getElementById("vndPrice").value || 0), status: document.getElementById("vndStatus").value, notes: document.getElementById("vndNotes").value.trim() } }); document.getElementById("vndName").value = ""; document.getElementById("vndNotes").value = ""; refreshData(); }
     async function deleteItem(sheet, id) { if (!confirm("Hapus data ini?")) return; await apiPost({ action: "deleteItem", sheet, userId: currentUser.userId, id }); refreshData(); }
@@ -934,19 +638,9 @@
     async function saveProfile() {
       activeStages = getCheckedStages("profStages");
       localStorage.setItem(STAGES_KEY + currentUser.userId, JSON.stringify(activeStages));
-      const profile = {
-        coupleName: document.getElementById("profCouple").value.trim(),
-        engagementDate: document.getElementById("profEngagement").value,
-        weddingDate: document.getElementById("profWedding").value,
-        totalBudget: Number(document.getElementById("profBudget").value || 0)
-      };
+      const profile = { coupleName: document.getElementById("profCouple").value.trim(), engagementDate: document.getElementById("profEngagement").value, weddingDate: document.getElementById("profWedding").value, totalBudget: Number(document.getElementById("profBudget").value || 0) };
       const res = await apiPost({ action: "updateProfile", userId: currentUser.userId, profile });
-      if (res.ok) {
-        currentUser = { ...currentUser, ...profile };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser));
-        fillProfile(); syncStageUI(); renderAll();
-        toast("Profil & tahap acara tersimpan");
-      }
+      if (res.ok) { currentUser = { ...currentUser, ...profile }; localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser)); fillProfile(); syncStageUI(); renderAll(); toast("Profil & tahap acara tersimpan"); }
     }
 
     renderLogo();
